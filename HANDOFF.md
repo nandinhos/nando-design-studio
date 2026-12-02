@@ -19,8 +19,8 @@ Página "ultra premium" do nando-design-studio em `nandodesign.fssdev.com.br`, f
 
 ## Progresso
 - [x] Estrutura do repositório, plugin e marketplace validados
-- [ ] Fase 1: briefing (Gate A) → `site/design/BRIEF.md`
-- [ ] Fase 2: direções → escolha
+- [x] Fase 1: briefing (Gate A) → `site/design/BRIEF.md`
+- [ ] Fase 2: direções → escolha (3 direções no canvas https://claude.ai/artifact/PrmWtZVW81mJrgjk63cJDq: A Prova, B Cartaz concreto, C Monografia; aguardando escolha)
 - [ ] Fase 3: design system (Gate B) → `site/design/tokens.css`, `DESIGN.md`
 - [ ] Fase 4: site Astro + endpoint PHP
 - [ ] Fase 5: auditoria → `site/design/audit/audit.json`

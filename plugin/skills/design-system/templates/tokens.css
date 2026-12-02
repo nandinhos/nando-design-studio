@@ -1,0 +1,153 @@
+/*
+ * Design tokens — {Project name}
+ * Source of truth for every color, size, space, shape and motion value.
+ * The values below are a working placeholder (marine + signal yellow). Replace all of them
+ * with the approved direction; keep the token names (see token-schema.md).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Primitives ---------- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f3f6f8;
+  --neutral-100: #e4eaee;
+  --neutral-200: #c9d3da;
+  --neutral-300: #a5b3bd;
+  --neutral-400: #7e8f9b;
+  --neutral-500: #5d6e7a;
+  --neutral-600: #45545f;
+  --neutral-700: #313e48;
+  --neutral-800: #1f2a33;
+  --neutral-900: #121b22;
+  --neutral-1000: #0a1117;
+
+  --accent-100: #fff6cc;
+  --accent-300: #ffe066;
+  --accent-500: #f5c400;
+  --accent-700: #b38f00;
+  --accent-900: #5c4a00;
+
+  --success-500: #1f8a5b;
+  --warning-500: #c77700;
+  --danger-500: #c8372d;
+  --info-500: #2f6fb0;
+
+  /* ---------- Color roles (light) ---------- */
+  --color-bg: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-surface-raised: var(--neutral-0);
+  --color-border: var(--neutral-400);
+  --color-text: var(--neutral-900);
+  --color-text-muted: var(--neutral-600);
+  --color-accent: var(--neutral-900);
+  --color-accent-hover: var(--neutral-700);
+  --color-accent-subtle: var(--accent-100);
+  --color-on-accent: var(--accent-300);
+  --color-focus-ring: var(--info-500);
+  --color-success: var(--success-500);
+  --color-warning: var(--warning-500);
+  --color-danger: var(--danger-500);
+  --color-info: var(--info-500);
+
+  /* ---------- Typography ---------- */
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 6vw + 1rem, 7rem);
+  --text-heading: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-compact: 0.8125rem;
+
+  --leading-display: 1.05;
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.03em;
+  --tracking-caps: 0.06em;
+
+  --weight-regular: 400;
+  --weight-medium: 550;
+  --weight-bold: 700;
+  --weight-display: 700;
+
+  --measure: 65ch;
+
+  /* ---------- Space & layout ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 8vw, 8rem);
+
+  --container-prose: 65ch;
+  --container-content: 75rem;
+  --container-wide: 90rem;
+
+  /* ---------- Shape & depth ---------- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --shadow-raised: 0 1px 2px rgb(18 27 34 / 0.08), 0 2px 8px rgb(18 27 34 / 0.06);
+  --shadow-overlay: 0 8px 24px rgb(18 27 34 / 0.14);
+  --shadow-modal: 0 24px 64px rgb(18 27 34 / 0.22);
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-entrance: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Color roles (dark): designed, not inverted ---------- */
+[data-theme="dark"] {
+  --color-bg: var(--neutral-1000);
+  --color-surface: var(--neutral-900);
+  --color-surface-raised: var(--neutral-800);
+  --color-border: var(--neutral-500);
+  --color-text: var(--neutral-50);
+  --color-text-muted: var(--neutral-300);
+  --color-accent: var(--accent-300);
+  --color-accent-hover: var(--accent-100);
+  --color-accent-subtle: #2a2610;
+  --color-on-accent: var(--neutral-1000);
+  --color-focus-ring: #7fb2ea;
+  --shadow-raised: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: var(--neutral-1000);
+    --color-surface: var(--neutral-900);
+    --color-surface-raised: var(--neutral-800);
+    --color-border: var(--neutral-500);
+    --color-text: var(--neutral-50);
+    --color-text-muted: var(--neutral-300);
+    --color-accent: var(--accent-300);
+    --color-accent-hover: var(--accent-100);
+    --color-accent-subtle: #2a2610;
+    --color-on-accent: var(--neutral-1000);
+    --color-focus-ring: #7fb2ea;
+    --shadow-raised: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-entrance: 0ms;
+  }
+}

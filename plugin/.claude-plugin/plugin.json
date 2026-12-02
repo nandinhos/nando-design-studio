@@ -1,0 +1,9 @@
+{
+  "name": "nando-design-studio",
+  "version": "0.1.0",
+  "description": "A design studio pipeline for web interfaces: guided briefing, design directions, a design system the user approves, application to screens or code, and an automated visual audit. Works with Claude artifacts (Design System and Design canvas) or with local project files in Claude Code.",
+  "author": {
+    "name": "Nando"
+  },
+  "keywords": ["design", "design-system", "ui", "frontend", "landing-page", "briefing", "tailwind", "laravel", "filament"]
+}

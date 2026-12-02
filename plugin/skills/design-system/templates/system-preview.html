@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · {Project name}</title>
+<!-- Load the system's web fonts here (preconnect + stylesheet, include latin-ext). -->
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  /* Preview chrome. Uses only the system's tokens so the page itself is a test of the system. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body);
+         font-size: var(--text-body); line-height: var(--leading-body); }
+  a { color: inherit; }
+  .wrap { max-width: var(--container-content); margin: 0 auto; padding: 0 var(--space-5); }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+               padding: var(--space-5) 0; border-bottom: var(--border-thin) solid var(--color-border); }
+  .brand { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-heading);
+           letter-spacing: var(--tracking-display); line-height: 1.1; }
+  section { padding: var(--space-8) 0; border-bottom: var(--border-thin) solid var(--color-border); }
+  h2 { font-family: var(--font-display); font-size: var(--text-heading); line-height: var(--leading-heading);
+       letter-spacing: var(--tracking-display); margin: 0 0 var(--space-6); }
+  h3 { font-size: var(--text-body); font-weight: var(--weight-bold); margin: var(--space-6) 0 var(--space-4); }
+  .muted { color: var(--color-text-muted); }
+  .small { font-size: var(--text-small); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+  .swatch { border-radius: var(--radius-md); overflow: hidden; border: var(--border-thin) solid var(--color-border);
+            background: var(--color-surface-raised); }
+  .swatch .chip { height: 4.5rem; }
+  .swatch .meta { padding: var(--space-3); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+  .swatch .meta b { display: block; font-weight: var(--weight-medium); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .stack > * + * { margin-top: var(--space-4); }
+  .spec { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); align-items: baseline;
+          padding: var(--space-4) 0; border-top: var(--border-thin) solid var(--color-border); }
+  .bar { height: var(--space-4); background: var(--color-accent); border-radius: var(--radius-sm); }
+  .box { background: var(--color-surface-raised); padding: var(--space-5); }
+
+  /* Components */
+  .btn { font: inherit; font-weight: var(--weight-medium); display: inline-flex; align-items: center; gap: var(--space-2);
+         min-height: 2.75rem; padding: 0 var(--space-5); border-radius: var(--radius-sm); border: var(--border-thin) solid transparent;
+         cursor: pointer; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out),
+         border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+  .btn:focus-visible, .field input:focus-visible, .field select:focus-visible, .seg input:focus-visible + span,
+  .tabs button:focus-visible, .check input:focus-visible, .switch input:focus-visible + span {
+    outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+  .btn-primary:hover { background: var(--color-accent-hover); }
+  .btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+  .btn-secondary:hover { background: var(--color-surface); }
+  .btn-quiet { background: transparent; color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; padding: 0 var(--space-2); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .btn .spin { width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+               animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .field { display: grid; gap: var(--space-2); max-width: 22rem; }
+  .field label { font-weight: var(--weight-medium); }
+  .field input, .field select { font: inherit; min-height: 2.75rem; padding: 0 var(--space-3); color: var(--color-text);
+         background: var(--color-surface-raised); border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-sm); }
+  .field .help { font-size: var(--text-small); color: var(--color-text-muted); }
+  .field.error input { border-color: var(--color-danger); }
+  .field.error .help { color: var(--color-danger); }
+
+  .check { display: inline-flex; gap: var(--space-2); align-items: center; min-height: 2.75rem; }
+  .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--color-accent); }
+
+  .switch { display: inline-flex; gap: var(--space-3); align-items: center; cursor: pointer; min-height: 2.75rem; }
+  .switch input { position: absolute; opacity: 0; }
+  .switch span { width: 2.75rem; height: 1.5rem; border-radius: var(--radius-full); background: var(--color-border);
+                 position: relative; transition: background-color var(--duration-base) var(--ease-out); }
+  .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1.125rem; height: 1.125rem; border-radius: 50%;
+                        background: var(--color-surface-raised); transition: transform var(--duration-base) var(--ease-out); }
+  .switch input:checked + span { background: var(--color-accent); }
+  .switch input:checked + span::after { transform: translateX(1.25rem); }
+
+  .seg { display: inline-flex; border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-sm); padding: 2px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; padding: var(--space-2) var(--space-4); border-radius: calc(var(--radius-sm) - 2px); cursor: pointer;
+              transition: background-color var(--duration-fast) var(--ease-out); }
+  .seg input:checked + span { background: var(--color-accent); color: var(--color-on-accent); }
+
+  .tabs { display: flex; gap: var(--space-5); border-bottom: var(--border-thin) solid var(--color-border); }
+  .tabs button { font: inherit; background: none; border: 0; padding: var(--space-3) 0; color: var(--color-text-muted); cursor: pointer;
+                 border-bottom: var(--border-thick) solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-accent); font-weight: var(--weight-medium); }
+
+  .alert { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); border-left: 4px solid var(--color-info);
+           background: var(--color-surface); }
+  .alert.danger { border-left-color: var(--color-danger); }
+  .card { background: var(--color-surface-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-raised);
+          padding: var(--space-5); border: var(--border-thin) solid var(--color-border); }
+  .empty { text-align: center; padding: var(--space-8) var(--space-5); border: var(--border-thin) dashed var(--color-border);
+           border-radius: var(--radius-lg); }
+  .skeleton { height: 1rem; border-radius: var(--radius-sm); background: var(--color-surface); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: var(--border-thin) solid var(--color-border); }
+  th { font-weight: var(--weight-medium); color: var(--color-text-muted); }
+  td.num, th.num { text-align: right; }
+  @media (prefers-reduced-motion: reduce) { .btn .spin { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="brand" style="margin:0">{Project name}</h1>
+    <div class="seg" role="radiogroup" aria-label="Tema">
+      <label><input type="radio" name="theme" value="light" checked><span>Claro</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Escuro</span></label>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="s-color">
+      <h2 id="s-color">Cor</h2>
+      <h3>Papéis</h3>
+      <div class="grid" id="roles"></div>
+      <h3>Primitivas</h3>
+      <div class="grid" id="primitives"></div>
+    </section>
+
+    <section aria-labelledby="s-type">
+      <h2 id="s-type">Tipografia</h2>
+      <div id="type" data-audit-ignore></div>
+    </section>
+
+    <section aria-labelledby="s-space">
+      <h2 id="s-space">Espaço, forma e profundidade</h2>
+      <div id="space"></div>
+      <h3>Raio e elevação</h3>
+      <div class="row" id="shape"></div>
+    </section>
+
+    <section aria-labelledby="s-comp">
+      <h2 id="s-comp">Componentes</h2>
+      <h3>Botões</h3>
+      <div class="row">
+        <button class="btn btn-primary">Salvar alterações</button>
+        <button class="btn btn-secondary">Cancelar</button>
+        <button class="btn btn-quiet">Ver detalhes</button>
+        <button class="btn btn-primary" disabled>Indisponível</button>
+        <button class="btn btn-primary" aria-busy="true"><span class="spin" aria-hidden="true"></span>Salvando</button>
+      </div>
+      <h3>Campos</h3>
+      <div class="row" style="align-items:start">
+        <div class="field"><label for="f1">Nome completo</label><input id="f1" value="Ana Beatriz Conceição"><span class="help">Como aparece no documento.</span></div>
+        <div class="field error"><label for="f2">E-mail</label><input id="f2" value="ana@exemplo" aria-invalid="true" aria-describedby="f2h"><span class="help" id="f2h">Falta o domínio. Exemplo: ana@exemplo.com.br</span></div>
+        <div class="field"><label for="f3">Plano</label><select id="f3"><option>Mensal</option><option>Anual</option></select></div>
+      </div>
+      <h3>Seleção</h3>
+      <div class="row">
+        <label class="check"><input type="checkbox" checked> Receber recibos por e-mail</label>
+        <label class="check"><input type="radio" name="r" checked> Pix</label>
+        <label class="check"><input type="radio" name="r"> Cartão</label>
+        <label class="switch"><input type="checkbox" checked><span aria-hidden="true"></span>Notificações</label>
+      </div>
+      <h3>Abas</h3>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true">Visão geral</button>
+        <button role="tab" aria-selected="false">Faturas</button>
+        <button role="tab" aria-selected="false">Configurações</button>
+      </div>
+      <h3>Avisos</h3>
+      <div class="stack">
+        <div class="alert" role="status">Sua exportação está pronta. O arquivo fica disponível por 7 dias.</div>
+        <div class="alert danger" role="alert">Cartão recusado. Tente outro cartão ou fale com seu banco.</div>
+      </div>
+      <h3>Card, tabela, vazio e carregamento</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))">
+        <div class="card stack">
+          <b>Fatura de novembro</b>
+          <span class="muted">Vence em 10/12/2026</span>
+          <span style="font-size:var(--text-heading);font-variant-numeric:tabular-nums">R$&nbsp;1.284,90</span>
+        </div>
+        <div class="card"><table>
+          <thead><tr><th>Cliente</th><th class="num">Valor</th></tr></thead>
+          <tbody><tr><td>Padaria São João</td><td class="num">R$ 320,00</td></tr>
+                 <tr><td>Ótica Visão</td><td class="num">R$ 1.050,00</td></tr></tbody>
+        </table></div>
+        <div class="empty stack"><b>Nenhuma fatura ainda</b><p class="muted small">Crie a primeira para começar a receber.</p><button class="btn btn-primary">Criar fatura</button></div>
+        <div class="card stack" aria-busy="true" aria-label="Carregando"><div class="skeleton" style="width:60%"></div><div class="skeleton"></div><div class="skeleton" style="width:80%"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  document.querySelectorAll('input[name="theme"]').forEach(r =>
+    r.addEventListener('change', () => { root.dataset.theme = r.value; render(); }));
+
+  // Collect custom properties declared in tokens.css (needs http://, not file://).
+  function tokenNames() {
+    const names = new Set();
+    for (const sheet of document.styleSheets) {
+      let rules; try { rules = sheet.cssRules; } catch { continue; }
+      const walk = list => { for (const r of list) {
+        if (r.style) for (const p of r.style) if (p.startsWith('--')) names.add(p);
+        if (r.cssRules) walk(r.cssRules);
+      } };
+      walk(rules);
+    }
+    return [...names];
+  }
+  const probe = document.createElement('span'); document.body.appendChild(probe);
+  const resolve = (prop, name) => { probe.style[prop] = `var(${name})`; const v = getComputedStyle(probe)[prop]; probe.style[prop] = ''; return v; };
+  const rgb = s => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+  const lum = ([r, g, b]) => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+                               return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const el = (tag, attrs = {}, html = '') => Object.assign(document.createElement(tag), attrs, { innerHTML: html });
+
+  function render() {
+    const names = tokenNames();
+    if (!names.length) {
+      document.getElementById('roles').append(el('p', { className: 'muted' },
+        'Abra esta página por um servidor local (ex.: <code>npx serve design</code>) para listar os tokens.'));
+      return;
+    }
+    const bg = resolve('color', '--color-bg');
+    const roles = document.getElementById('roles'), prim = document.getElementById('primitives');
+    roles.innerHTML = prim.innerHTML = '';
+    names.filter(n => /^--(color|neutral|accent|success|warning|danger|info)/.test(n)).forEach(n => {
+      const c = resolve('color', n); if (!c) return;
+      const r = ratio(c, bg).toFixed(2);
+      const card = el('div', { className: 'swatch' },
+        `<div class="chip" style="background:var(${n})"></div><div class="meta"><b>${n.slice(2)}</b>${c}<br>${r}:1 sobre bg</div>`);
+      (n.startsWith('--color-') ? roles : prim).append(card);
+    });
+
+    const type = document.getElementById('type'); type.innerHTML = '';
+    [['display', 'var(--font-display)', 'var(--leading-display)', 'var(--tracking-display)', 'var(--weight-display)'],
+     ['heading', 'var(--font-display)', 'var(--leading-heading)', 'var(--tracking-display)', 'var(--weight-bold)'],
+     ['body', 'var(--font-body)', 'var(--leading-body)', 'normal', 'var(--weight-regular)'],
+     ['small', 'var(--font-body)', 'var(--leading-body)', 'normal', 'var(--weight-regular)'],
+     ['compact', 'var(--font-body)', '1.4', 'normal', 'var(--weight-regular)']]
+      .filter(([k]) => names.includes(`--text-${k}`))
+      .forEach(([k, f, lh, tr, w]) => type.append(el('div', { className: 'spec' },
+        `<span class="muted small">${k}<br>${resolve('fontSize', `--text-${k}`)}</span>
+         <span style="font-family:${f};font-size:var(--text-${k});line-height:${lh};letter-spacing:${tr};font-weight:${w}">
+         ${k === 'display' ? 'Ação, órgão, pêssego' : 'Câmbio útil à vista: R$ 1.234,56 em 02/12/2026. Ação, órgão, pêssego.'}</span>`)));
+
+    const space = document.getElementById('space'); space.innerHTML = '';
+    names.filter(n => /^--space-\d+$/.test(n)).sort((a, b) => +a.split('-').pop() - +b.split('-').pop()).forEach(n =>
+      space.append(el('div', { className: 'spec' }, `<span class="muted small">${n.slice(2)} · ${resolve('width', n)}</span><div class="bar" style="width:var(${n})"></div>`)));
+
+    const shape = document.getElementById('shape'); shape.innerHTML = '';
+    names.filter(n => /^--(radius|shadow)-/.test(n)).forEach(n => {
+      const style = n.startsWith('--radius') ? `border-radius:var(${n});border:var(--border-thin) solid var(--color-border)` : `box-shadow:var(${n});border-radius:var(--radius-md)`;
+      shape.append(el('div', { className: 'box small', style: style + ';width:9rem;height:6rem' }, n.slice(2)));
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

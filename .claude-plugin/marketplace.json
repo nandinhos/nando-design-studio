@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "nando-design-studio",
+  "description": "Design studio pipeline for web interfaces: briefing, directions, approved design system, application and visual audit.",
+  "owner": { "name": "Nando", "url": "https://github.com/nandinhos" },
+  "plugins": [
+    {
+      "name": "nando-design-studio",
+      "description": "Briefing → design directions → approved design system → application → automated visual audit. Works with Claude artifacts or local project files.",
+      "source": "./plugin",
+      "category": "design"
+    }
+  ]
+}

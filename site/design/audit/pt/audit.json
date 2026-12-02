@@ -1,6 +1,6 @@
 {
   "target": "http://127.0.0.1:4322/",
-  "date": "2026-12-02T21:49:17.567Z",
+  "date": "2026-12-02T22:15:40.747Z",
   "viewports": {
     "desktop": {
       "checks": {
@@ -77,6 +77,11 @@
         "off-token-colors": {
           "level": "pass",
           "message": "0 colors not defined as tokens",
+          "samples": []
+        },
+        "axe": {
+          "level": "pass",
+          "message": "0 WCAG violation types (axe-core)",
           "samples": []
         }
       },

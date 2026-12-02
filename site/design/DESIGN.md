@@ -1,5 +1,5 @@
 > Referência visual: [artefato Design System "Prova"](https://claude.ai/artifact/SxLR1NvVtEcnQCFR42zBFw) · Direções: [canvas](https://claude.ai/artifact/PrmWtZVW81mJrgjk63cJDq)
-> Status: **aguardando aprovação (Gate B)**. Tokens: `tokens.css` (gerado por `build-tokens.py` a partir de `tokens.py`). Componentes: classes `p-` em `components.css` (vem na fase 4).
+> Status: **aprovado em 2026-12-02 (Gate B)**. Tokens: `tokens.css` (gerado por `build-tokens.py` a partir de `tokens.py`). Componentes: classes `p-` em `components.css`. Cores `exhibit-*`: só para mostrar as direções descartadas.
 
 # Prova
 

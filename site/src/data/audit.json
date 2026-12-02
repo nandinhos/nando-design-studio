@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-02T19:53:54.889Z",
+  "viewports": {
+    "desktop": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans"
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 48px"
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport"
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow"
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast"
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all"
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled"
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt"
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name"
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label"
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\""
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)"
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults"
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)"
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens"
+        }
+      }
+    },
+    "tablet": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans"
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 34.432px"
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport"
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow"
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast"
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all"
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled"
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt"
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name"
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label"
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\""
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)"
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults"
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)"
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens"
+        }
+      }
+    },
+    "mobile": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans"
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 32px"
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport"
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow"
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast"
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all"
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled"
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt"
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name"
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label"
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\""
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)"
+        },
+        "touch-targets": {
+          "level": "pass",
+          "message": "0 targets under 44px (0 under 24px)"
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults"
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)"
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens"
+        }
+      }
+    }
+  }
+}

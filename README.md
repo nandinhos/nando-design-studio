@@ -2,7 +2,7 @@
 
 Plugin de design para Claude e Claude Code: briefing → direções → design system aprovado → aplicação → auditoria visual automática.
 
-Site: https://nandodesign.fssdev.com.br (em construção)
+Site: https://nandodesign.fssdev.com.br (deploy pendente, ver HANDOFF)
 
 ## Instalar
 

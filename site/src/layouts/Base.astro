@@ -1,0 +1,48 @@
+---
+import '../../design/tokens.css';
+import '../../design/components.css';
+import '../styles/site.css';
+import { dict, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const t = dict[lang];
+const site = Astro.site!.toString().replace(/\/$/, '');
+---
+<!doctype html>
+<html lang={lang} data-marks="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t.meta.title}</title>
+  <meta name="description" content={t.meta.description}>
+  <link rel="canonical" href={`${site}${path}`}>
+  <link rel="alternate" hreflang="pt-BR" href={`${site}/`}>
+  <link rel="alternate" hreflang="en" href={`${site}/en/`}>
+  <link rel="alternate" hreflang="x-default" href={`${site}/`}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#EDF0F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1214" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content={t.meta.title}>
+  <meta property="og:description" content={t.meta.description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={`${site}${path}`}>
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var th = localStorage.getItem('nds-theme');
+        if (th === 'light' || th === 'dark') d.dataset.theme = th;
+        if (localStorage.getItem('nds-marks') === 'off') d.dataset.marks = 'off';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <slot />
+</body>
+</html>

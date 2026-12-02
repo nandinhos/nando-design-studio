@@ -1,0 +1,19 @@
+{
+  "name": "nando-design-studio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "tokens": "python3 design/build-tokens.py",
+    "audit": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

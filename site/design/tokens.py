@@ -32,3 +32,7 @@ RADIUS = [("radius-sm","2px","Buttons, inputs, chips: almost square, like trimme
 SHADOW = [("shadow-sheet","0 1px 2px rgb(21 25 28 / 0.08), 0 12px 32px rgb(21 25 28 / 0.08)","none","A sheet lying on the proof table."),
           ("shadow-overlay","0 8px 24px rgb(21 25 28 / 0.16)","0 8px 24px rgb(0 0 0 / 0.5)","Menus, toasts."),
           ("shadow-modal","0 24px 64px rgb(21 25 28 / 0.24)","0 24px 64px rgb(0 0 0 / 0.6)","Modals.")]
+
+# Exhibit colors: ONLY to show the discarded directions (B, C) and A's original board in the "Direções" section.
+EXHIBIT = {"exhibit-b-ultramarine":"#1B30C8","exhibit-b-yellow":"#FFC81A","exhibit-b-green":"#0A7F55","exhibit-b-black":"#000000",
+           "exhibit-c-stone":"#F3F4F1","exhibit-c-forest":"#133C30","exhibit-c-lilac":"#C7BFF0","exhibit-c-ink":"#0E1A16"}

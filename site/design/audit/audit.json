@@ -1,0 +1,251 @@
+{
+  "target": "http://127.0.0.1:4322/",
+  "date": "2026-12-02T19:53:54.889Z",
+  "viewports": {
+    "desktop": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans",
+          "samples": []
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 48px",
+          "samples": []
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport",
+          "samples": []
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow",
+          "samples": []
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast",
+          "samples": []
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all",
+          "samples": []
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled",
+          "samples": []
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt",
+          "samples": []
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name",
+          "samples": []
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label",
+          "samples": []
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\"",
+          "samples": []
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)",
+          "samples": []
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults",
+          "samples": []
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)",
+          "samples": []
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens",
+          "samples": []
+        }
+      },
+      "consoleErrors": []
+    },
+    "tablet": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans",
+          "samples": []
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 34.432px",
+          "samples": []
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport",
+          "samples": []
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow",
+          "samples": []
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast",
+          "samples": []
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all",
+          "samples": []
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled",
+          "samples": []
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt",
+          "samples": []
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name",
+          "samples": []
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label",
+          "samples": []
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\"",
+          "samples": []
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)",
+          "samples": []
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults",
+          "samples": []
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)",
+          "samples": []
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens",
+          "samples": []
+        }
+      },
+      "consoleErrors": []
+    },
+    "mobile": {
+      "checks": {
+        "font-families": {
+          "level": "pass",
+          "message": "1 font families: Instrument Sans",
+          "samples": []
+        },
+        "body-sizes": {
+          "level": "pass",
+          "message": "3 body font sizes below the fold (limit 3): 14px, 17px, 32px",
+          "samples": []
+        },
+        "tiny-above-fold": {
+          "level": "pass",
+          "message": "0 text elements under 13px in the first viewport",
+          "samples": []
+        },
+        "overflow-x": {
+          "level": "pass",
+          "message": "No horizontal overflow",
+          "samples": []
+        },
+        "contrast": {
+          "level": "pass",
+          "message": "0 text elements below AA contrast",
+          "samples": []
+        },
+        "transition-all": {
+          "level": "pass",
+          "message": "0 elements use transition: all",
+          "samples": []
+        },
+        "reduced-motion": {
+          "level": "pass",
+          "message": "prefers-reduced-motion handled",
+          "samples": []
+        },
+        "img-alt": {
+          "level": "pass",
+          "message": "0 images without alt",
+          "samples": []
+        },
+        "accessible-names": {
+          "level": "pass",
+          "message": "0 buttons/links without an accessible name",
+          "samples": []
+        },
+        "form-labels": {
+          "level": "pass",
+          "message": "0 form fields without a label",
+          "samples": []
+        },
+        "html-lang": {
+          "level": "pass",
+          "message": "lang=\"pt-BR\"",
+          "samples": []
+        },
+        "h1": {
+          "level": "pass",
+          "message": "1 h1 elements (expected 1)",
+          "samples": []
+        },
+        "touch-targets": {
+          "level": "pass",
+          "message": "0 targets under 44px (0 under 24px)",
+          "samples": []
+        },
+        "design-tells": {
+          "level": "pass",
+          "message": "0 possible generated-design defaults",
+          "samples": []
+        },
+        "dashes": {
+          "level": "pass",
+          "message": "0 text elements with em/en dashes (keep only user text or grammatical uses)",
+          "samples": []
+        },
+        "off-token-colors": {
+          "level": "pass",
+          "message": "0 colors not defined as tokens",
+          "samples": []
+        }
+      },
+      "consoleErrors": []
+    }
+  }
+}

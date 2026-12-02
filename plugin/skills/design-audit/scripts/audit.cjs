@@ -13,7 +13,9 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
+/* The plugin lives outside the audited project, so look in the project (current folder) first. */
 function load(mod) {
+  try { return require(require.resolve(mod, { paths: [process.cwd()] })); } catch {}
   try { return require(mod); } catch {}
   try {
     const root = execSync('npm root -g', { encoding: 'utf8' }).trim();
@@ -264,6 +266,11 @@ function inspect({ maxSizes, touch }) {
       const axeRes = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations
         .map(v => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes[0] && v.nodes[0].target.join(' ') })));
       result.axe = axeRes;
+      result.checks.axe = {
+        level: axeRes.length ? 'fail' : 'pass',
+        message: `${axeRes.length} WCAG violation types (axe-core)`,
+        samples: axeRes.map(v => `${v.id} (${v.nodes}): ${v.sample}`),
+      };
     }
     report.viewports[vp.name] = result;
     await ctx.close();
@@ -283,7 +290,6 @@ function inspect({ maxSizes, touch }) {
       if (c.level !== 'pass') c.samples.slice(0, 5).forEach(s => console.log(`    · ${s}`));
     }
     if (res.consoleErrors.length) console.log(`✗ console: ${res.consoleErrors.length} errors · ${res.consoleErrors[0]}`);
-    if (res.axe) console.log(`${res.axe.length ? '✗' : '✓'} axe: ${res.axe.length} violation types${res.axe.length ? ' · ' + res.axe.map(v => `${v.id}(${v.nodes})`).join(', ') : ''}`);
   }
   console.log(`\n${fails} fails, ${warns} warnings. Screenshots and audit.json in ${outDir}`);
   if (!axe) console.log('Tip: npm i -D axe-core for an additional WCAG pass.');

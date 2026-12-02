@@ -169,6 +169,7 @@ html[data-marks="off"] .marks { display: none; }
   animation: mk-fade var(--duration-draw) var(--ease-out) both; }
 @keyframes mk-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes mk-fade { from { opacity: 0; } to { opacity: 1; } }
+.marks--still .mk-dim, .marks--still .mk-label { animation: none; }
 @media (prefers-reduced-motion: reduce) { .mk-dim, .mk-label { animation: none; } }
 
 @media (max-width: 520px) { .p-cmd { width: 100%; padding-block: var(--space-3); } }

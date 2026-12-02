@@ -147,12 +147,14 @@ function drawMarks() {
         if (gap > 0) {
           const line = document.createElement('span');
           line.className = 'mk-gap';
-          line.style.left = `${left - 34}px`; line.style.width = '28px'; line.style.top = `${r.bottom + scrollY + gap / 2}px`;
+          const start = Math.max(4, left - 34);
+          line.style.left = `${start}px`; line.style.width = `${Math.max(0, left - 6 - start)}px`; line.style.top = `${r.bottom + scrollY + gap / 2}px`;
           const lab = document.createElement('span');
           lab.className = 'mk-label';
           lab.textContent = `${num(gap)} px`;
           lab.style.top = `${r.bottom + scrollY + gap / 2 - 10}px`;
-          lab.style.left = `${Math.max(4, left - 34 - 56)}px`;
+          // Inside the measured gap: the page gutter is too narrow for the line and the label side by side.
+          lab.style.left = `${left}px`;
           layer.append(line, lab);
         }
       }
@@ -163,6 +165,7 @@ function setMarks(on: boolean) {
   root.dataset.marks = on ? 'on' : 'off';
   toggles.forEach((t) => { t.checked = on; t.closest('label')?.setAttribute('title', on ? T.marksOn : T.marksOff); });
   store.set('nds-marks', on ? 'on' : 'off');
+  layer?.classList.remove('marks--still');
   drawMarks();
 }
 setMarks(root.dataset.marks !== 'off');
@@ -171,8 +174,10 @@ addEventListener('keydown', (e) => {
   const tag = (e.target as HTMLElement)?.tagName;
   if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) setMarks(root.dataset.marks === 'off');
 });
+// Resizing only repositions the marks; the draw animation belongs to page load and the toggle.
+function redrawStill() { layer?.classList.add('marks--still'); drawMarks(); }
 let resizeTimer = 0;
-addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(drawMarks, 120); });
+addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(redrawStill, 120); });
 document.fonts?.ready.then(drawMarks);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMarks);
 

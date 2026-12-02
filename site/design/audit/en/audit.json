@@ -1,6 +1,6 @@
 {
   "target": "http://127.0.0.1:4322/en/",
-  "date": "2026-12-02T19:54:08.122Z",
+  "date": "2026-12-02T21:49:31.435Z",
   "viewports": {
     "desktop": {
       "checks": {
@@ -80,7 +80,8 @@
           "samples": []
         }
       },
-      "consoleErrors": []
+      "consoleErrors": [],
+      "axe": []
     },
     "tablet": {
       "checks": {

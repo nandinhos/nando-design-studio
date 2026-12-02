@@ -1,0 +1,156 @@
+/*
+ * Prova: tokens do site nando-design-studio.
+ * Fonte única: gerado por build-tokens.py a partir de tokens.py. Não edite valores soltos no site.
+ */
+:root {
+  color-scheme: light dark;
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F6F8F8;
+  --neutral-100: #EDF0F0;
+  --neutral-200: #DCE1E3;
+  --neutral-300: #BFC8CC;
+  --neutral-400: #8C989F;
+  --neutral-500: #6B777E;
+  --neutral-600: #56616A;
+  --neutral-700: #3C454C;
+  --neutral-800: #262D32;
+  --neutral-900: #15191C;
+  --neutral-1000: #0B0E10;
+  --red-100: #FBE4E1;
+  --red-300: #F08A80;
+  --red-500: #D62718;
+  --red-700: #B81F12;
+  --red-900: #6E1209;
+  --cyan-300: #6FCBE3;
+  --cyan-500: #0093B8;
+  --cyan-700: #00708C;
+
+  --color-bg: #EDF0F0;
+  --color-surface: #E3E7E8;
+  --color-surface-raised: #FFFFFF;
+  --color-border: #7A868D;
+  --color-hairline: #C3CBCF;
+  --color-text: #15191C;
+  --color-text-muted: #56616A;
+  --color-accent: #15191C;
+  --color-accent-hover: #2E363C;
+  --color-accent-subtle: #DCE1E3;
+  --color-on-accent: #FFFFFF;
+  --color-focus-ring: #0077A0;
+  --color-mark: #D62718;
+  --color-mark-text: #B81F12;
+  --color-register: #0093B8;
+  --color-success: #1E7A4C;
+  --color-warning: #9A5B00;
+  --color-danger: #B81F12;
+  --color-info: #0A6A9E;
+  --shadow-sheet: 0 1px 2px rgb(21 25 28 / 0.08), 0 12px 32px rgb(21 25 28 / 0.08);
+  --shadow-overlay: 0 8px 24px rgb(21 25 28 / 0.16);
+  --shadow-modal: 0 24px 64px rgb(21 25 28 / 0.24);
+
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  --text-display: clamp(3.25rem, 6.5vw + 0.5rem, 7rem);
+  --text-heading: clamp(2rem, 2.4vw + 1rem, 3rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --leading-display: 1.05;
+  --leading-heading: 1.12;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --width-display: 88%;
+  --width-heading: 92%;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-label: 600;
+  --weight-heading: 650;
+  --weight-display: 700;
+  --measure: 65ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 8vw, 6rem);
+  --container-prose: 65ch;
+  --container-content: 75rem;
+  --container-wide: 90rem;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+  --border-thin: 1px;
+  --border-thick: 2px;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-draw: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0E1214;
+  --color-surface: #151A1D;
+  --color-surface-raised: #1C2226;
+  --color-border: #6B777E;
+  --color-hairline: #2E373C;
+  --color-text: #E8EDEF;
+  --color-text-muted: #A2AEB5;
+  --color-accent: #E8EDEF;
+  --color-accent-hover: #FFFFFF;
+  --color-accent-subtle: #252D32;
+  --color-on-accent: #0E1214;
+  --color-focus-ring: #4CC3E0;
+  --color-mark: #FF6A5C;
+  --color-mark-text: #FF8A7E;
+  --color-register: #4CC3E0;
+  --color-success: #4CC38A;
+  --color-warning: #F0B44C;
+  --color-danger: #FF8A7E;
+  --color-info: #6FB6E8;
+  --shadow-sheet: none;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #0E1214;
+    --color-surface: #151A1D;
+    --color-surface-raised: #1C2226;
+    --color-border: #6B777E;
+    --color-hairline: #2E373C;
+    --color-text: #E8EDEF;
+    --color-text-muted: #A2AEB5;
+    --color-accent: #E8EDEF;
+    --color-accent-hover: #FFFFFF;
+    --color-accent-subtle: #252D32;
+    --color-on-accent: #0E1214;
+    --color-focus-ring: #4CC3E0;
+    --color-mark: #FF6A5C;
+    --color-mark-text: #FF8A7E;
+    --color-register: #4CC3E0;
+    --color-success: #4CC38A;
+    --color-warning: #F0B44C;
+    --color-danger: #FF8A7E;
+    --color-info: #6FB6E8;
+    --shadow-sheet: none;
+    --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+    --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-draw: 0ms; }
+}

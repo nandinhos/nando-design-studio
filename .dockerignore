@@ -1,0 +1,9 @@
+# Build context is the repository root (see deploy/docker-compose.yml).
+.git
+**/node_modules
+**/dist
+**/.astro
+**/.env
+**/.env.*
+**/__pycache__
+site/design/audit/**/*.png

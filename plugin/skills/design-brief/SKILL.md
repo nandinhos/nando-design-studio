@@ -35,6 +35,7 @@ Mark each field as **given**, **inferred**, or **missing**.
 | **Format** | Marketing page, product site, shop, app screens, dashboard, admin panel, docs, portfolio… (decides the opening screen) |
 | **Content inventory** | Real sections, data, copy, and assets available; what must be invented |
 | **Tone** | Three adjectives the design should feel like, and one it must never feel like |
+| **Motion** | Calm (default), cinematic, or immersive with WebGL; see `../studio/references/motion.md` |
 | **References** | Sites, brands, objects, or places the user likes; and anti-references |
 | **Brand assets** | Existing logo, colors, fonts, design system, or none |
 | **Constraints** | Stack, deadline, accessibility level, languages and locale, light/dark, performance budget |
@@ -43,7 +44,8 @@ Mark each field as **given**, **inferred**, or **missing**.
 ## 3. Ask only what matters
 
 Ask the missing fields in one AskUserQuestion call (up to 4 questions). Prioritize in this order:
-primary job, audience, tone/references, brand assets. Offer concrete options derived from the subject,
+primary job, audience, tone/references, brand assets. Ask about motion when the user mentions animation,
+3D, "premium", or "immersive"; otherwise assume calm. Offer concrete options derived from the subject,
 not generic ones. For tone, give three contrasting directions as options (for example, for a craft
 brewery: "industrial and loud", "botanical and calm", "retro sign-painting"), so the answer already
 points toward a direction.

@@ -38,6 +38,10 @@ runs that project's code on the user's machine. Never add it on your own: ask th
 they trust the project first. A project script that already passes it (such as `npm run audit`) runs
 project code too, so the same confirmation applies.
 
+On pages with a `<canvas>`, two more checks run: `canvas-contrast` samples the rendered pixels behind each
+text that overlaps a canvas (one frame, so also look at the other states), and `canvas-reduced-motion`
+fails when a canvas keeps moving under `prefers-reduced-motion`.
+
 If the script cannot run (no Node, no browser), do the same checks by reading the code and say which
 checks were manual.
 

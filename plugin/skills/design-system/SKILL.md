@@ -29,6 +29,8 @@ Write 2 or 3 directions (3 when the brief is open, 2 when it is narrow). Each di
 - **Type**: family or pair, with the role of each and why it fits.
 - **Layout concept**: one sentence plus a small ASCII wireframe of the opening screen; alignment rule.
 - **Signature move**: the one bold element.
+- **Motion** (cinematic and immersive briefs): concept sentence, the physics, and a storyboard of 3 to 6
+  beats, per `motion.md`. Directions must also differ in what moves and why.
 - **Risk**: what could go wrong with it, honestly.
 
 Directions must differ on at least three axes (palette temperature/value, type genre, layout
@@ -42,7 +44,9 @@ changed and why. This review is mandatory and visible.
 ### 2.3 Render the boards
 Each board shows: palette swatches with hex and contrast of text on background, a type specimen in the
 real language (headline, paragraph, small text, numbers), the opening screen as a small but faithful
-mock with real copy, and one component (primary button + input) in the direction's style.
+mock with real copy, and one component (primary button + input) in the direction's style. For cinematic
+and immersive briefs the opening runs live with its signature motion; a still image cannot be judged.
+Animate only the board in view.
 
 - **Artifact mode**: create a Design canvas artifact with one artboard per direction, following the
   instructions the type returns. Keep this canvas for the Apply phase.
@@ -69,7 +73,8 @@ Build the chosen direction into a complete, coherent system. The token structure
    interface language.
 4. **Space and layout**: spacing scale, containers, grid, section rhythm, alignment rule.
 5. **Shape and depth**: radius hierarchy, border widths, elevation levels.
-6. **Motion**: durations, easing curves, the one ambient moment, reduced-motion behavior.
+6. **Motion**: level, durations, easing curves, reduced-motion behavior; the one ambient moment (calm) or
+   the storyboard, physics, scene parameters, and fallbacks (cinematic, immersive).
 7. **Components** with previews of every state (default, hover, focus-visible, active, disabled,
    loading, error where relevant): button (primary, secondary, quiet), text input, select, checkbox,
    radio, switch, segmented control, tabs, link, card or list item, table row, navigation (desktop and

@@ -61,6 +61,10 @@ specific tokens with the same prefixes; never rename the core ones.
 --duration-fast (120ms) --duration-base (200ms) --duration-slow (320ms) --duration-entrance
 --ease-out  cubic-bezier(0.22, 1, 0.36, 1)
 --ease-in-out
+
+/* cinematic and immersive only */
+--duration-scene (900ms)  --stagger (60ms)
+--scene-*                 scene colors, read by the WebGL code from CSS so both themes stay in sync
 ```
 
 ## Exporting

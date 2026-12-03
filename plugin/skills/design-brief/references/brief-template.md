@@ -23,6 +23,9 @@ Opening screen: {content-first | composed opening}
 - Feels: {adjective}, {adjective}, {adjective}
 - Never: {adjective}
 
+## Motion
+{Calm | cinematic | immersive}. {What really moves in the subject: processes, flows, forces.}
+
 ## References
 - Likes: {sites, brands, objects, places, and what about each}
 - Avoid: {anti-references}

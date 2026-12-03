@@ -143,6 +143,9 @@ the hero reach the top edge behind the header, and give a sticky header a surfac
 
 ## 7. Motion
 
+These are the rules of the **calm** level. For **cinematic** or **immersive** briefs, read `motion.md`: it
+replaces the one-moment limit and adds choreography, WebGL, and fallback rules.
+
 - **Reactive motion** (responds to user action: open, expand, confirm, drag) is welcome when it shows
   what changed. 120 to 240ms, ease-out such as `cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Ambient motion** (not user-triggered) is spent once: one orchestrated load sequence or one scroll

@@ -243,6 +243,83 @@ function inspect({ maxSizes, touch }) {
   return out;
 }
 
+/* Text over <canvas>: CSS cannot tell the background, so sample the rendered pixels behind each text. */
+async function canvasContrast(page) {
+  const count = await page.locator('canvas').count();
+  const low = new Map();
+  let tested = 0;
+  for (let i = 0; i < count; i++) {
+    const canvas = page.locator('canvas').nth(i);
+    if (!(await canvas.isVisible())) continue;
+    await canvas.evaluate(c => c.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await page.waitForTimeout(900);
+    const texts = await canvas.evaluate(c => {
+      const cr = c.getBoundingClientRect();
+      const list = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = walker.nextNode());) {
+        const el = n.parentElement;
+        if (!n.textContent.trim() || !el || el.closest('script,style,noscript,[data-audit-ignore]')) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || !el.checkVisibility({ opacityProperty: true })) continue;
+        const range = document.createRange(); range.selectNodeContents(n);
+        for (const r of range.getClientRects()) {
+          const x = Math.max(r.left, cr.left, 0), y = Math.max(r.top, cr.top, 0);
+          const w = Math.min(r.right, cr.right, innerWidth) - x, h = Math.min(r.bottom, cr.bottom, innerHeight) - y;
+          if (w < 4 || h < 4) continue;
+          const size = parseFloat(cs.fontSize);
+          list.push({ x, y, w, h, color: cs.color, need: size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700) ? 3 : 4.5, text: n.textContent.trim().slice(0, 40) });
+        }
+      }
+      return list;
+    });
+    const hide = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; caret-color: transparent !important; }' });
+    const shot = (await page.screenshot()).toString('base64');
+    await hide.evaluate(s => s.remove());
+    tested += texts.length;
+    const found = await page.evaluate(async ({ shot, texts }) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + shot; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const k = img.width / innerWidth;
+      const lum = v => { const [r, gg, b] = v.map(n => { n /= 255; return n <= 0.03928 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * gg + 0.0722 * b; };
+      const out = [];
+      for (const t of texts) {
+        const d = g.getImageData(t.x * k, t.y * k, Math.max(1, t.w * k), Math.max(1, t.h * k)).data;
+        const fg = lum((t.color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number));
+        const ratios = [];
+        for (let p = 0; p < d.length; p += 16) { const b = lum([d[p], d[p + 1], d[p + 2]]); ratios.push((Math.max(fg, b) + 0.05) / (Math.min(fg, b) + 0.05)); }
+        ratios.sort((a, b) => a - b);
+        const worst = ratios[Math.floor(ratios.length * 0.05)]; // ignore stray antialiased pixels
+        if (worst < t.need) out.push([t.text, `${worst.toFixed(2)}:1 (needs ${t.need}): "${t.text}"`]);
+      }
+      return out;
+    }, { shot, texts });
+    found.forEach(([k, v]) => low.set(k, v));
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  return { level: low.size ? 'fail' : 'pass', message: `${low.size} texts below AA over canvas (${tested} text boxes sampled, one frame each)`, samples: [...low.values()].slice(0, 12) };
+}
+
+/* A canvas must hold still under prefers-reduced-motion. */
+async function canvasReducedMotion(browser) {
+  const ctx = await browser.newContext({ viewport: VIEWPORTS[0], reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(target, { waitUntil: 'networkidle' }).catch(() => {});
+  await page.waitForTimeout(waitMs);
+  const moving = [];
+  const canvases = page.locator('canvas');
+  for (let i = 0; i < await canvases.count(); i++) {
+    if (!(await canvases.nth(i).isVisible())) continue;
+    await canvases.nth(i).evaluate(c => c.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await page.waitForTimeout(900);
+    const a = await page.screenshot(); await page.waitForTimeout(700); const b = await page.screenshot();
+    if (!a.equals(b)) moving.push(`canvas ${i + 1}`);
+  }
+  await ctx.close();
+  return { level: moving.length ? 'fail' : 'pass', message: `${moving.length} canvases still moving under prefers-reduced-motion`, samples: moving };
+}
+
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await pw.chromium.launch();
@@ -276,6 +353,10 @@ function inspect({ maxSizes, touch }) {
         message: `${axeRes.length} WCAG violation types (axe-core)`,
         samples: axeRes.map(v => `${v.id} (${v.nodes}): ${v.sample}`),
       };
+    }
+    if (await page.locator('canvas').count()) {
+      result.checks['canvas-contrast'] = await canvasContrast(page);
+      if (vp.name === 'desktop') result.checks['canvas-reduced-motion'] = await canvasReducedMotion(browser);
     }
     report.viewports[vp.name] = result;
     await ctx.close();

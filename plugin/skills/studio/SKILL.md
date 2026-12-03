@@ -105,6 +105,7 @@ Load only what the current phase needs.
 | File | Read when |
 |---|---|
 | `references/craft.md` | Choosing color, type, spacing, layout, imagery, motion, components, responsive behavior |
+| `references/motion.md` | Brief asks for cinematic or immersive motion, scroll scenes, 3D, or WebGL |
 | `references/anti-patterns.md` | Reviewing a plan or a render for generated-design defaults |
 | `references/accessibility.md` | Building components and running the audit |
 | `references/copy.md` | Writing any interface text |

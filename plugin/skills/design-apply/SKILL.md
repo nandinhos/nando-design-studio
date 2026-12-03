@@ -28,6 +28,8 @@ For every screen, write a short plan:
 - the screen's primary job and the one action that matters;
 - the opening screen pattern (content-first or composed, per `craft.md` §5);
 - section list with pacing (which section is the full-bleed moment, which is quiet);
+- for cinematic and immersive systems, the storyboard mapped to sections and the fallback of each scene
+  (`motion.md`);
 - where the signature move appears (once per page, usually in the opening or the key moment);
 - the states to build (empty, loading, error) for any data or form.
 

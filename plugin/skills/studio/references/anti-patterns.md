@@ -56,6 +56,20 @@ again?" If yes, the element is a default. Name it, replace it, and say what chan
 | Fade-and-slide-up on every section, hover lift on every card | Never by reflex; one orchestrated moment instead |
 | `transition: all` | Never |
 
+## Motion and 3D
+
+| Default | Acceptable when |
+|---|---|
+| Particle nebula, starfield, or dust drifting behind the hero | The subject is literally that |
+| Glowing node graph with bloom for anything "AI" or "connected" | Never by reflex; show the real structure with real relations |
+| Morphing blob, iridescent sphere, or noise-shader gradient | Never |
+| Custom cursor, cursor trail, magnetic buttons | The cursor is the tool itself (drawing, editing) |
+| Scroll hijacking, forced snapping, pinned sections with nothing to say | Never |
+| Fake loading percentage before the page | Never; real progress of a real download over 2s |
+| Letters or words rising one by one on every heading | One headline, once |
+| Endless logo or text marquee | The content is a live feed |
+| Floating glass cards tilted in 3D | Never |
+
 ## Copy
 
 | Default | Replace with |

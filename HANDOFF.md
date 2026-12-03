@@ -17,13 +17,13 @@ _Atualizado em 2026-12-03. Repositório público: não escreva aqui dados da VPS
 Assumido, não confirmado: público desenvolvedor, pt-BR primeiro e inglês depois, exemplo em `examples/`.
 
 ## Próximos passos, em ordem
-1. **Gate B:** pedir a aprovação do design system da B (`design/system.html` e `design/DESIGN.md`). Aprovado em parte em 2026-12-02:
+1. **Gate B: aprovado em 2026-12-03** (`design/system.html` e `design/DESIGN.md`). Histórico: aprovado em parte em 2026-12-02;
    a balança foi recusada e trocada por fluxograma vivo, partículas e menus com movimento. O fluxograma foi aprovado em 2026-12-03.
    A abertura com móbile ("pêndulo") foi recusada e virou um filme 3D em vidro. O vidro ao vivo travava (3 fps no teste por software)
-   e virou vídeo pré-renderizado. Falta o OK do filme e da fluidez. Os 4 MP4 (light/dark × wide/narrow) estão em `design/film/`;
+   e virou vídeo pré-renderizado. O usuário aprovou o filme em 2026-12-03. Os 4 MP4 (light/dark × wide/narrow) estão em `design/film/`;
    para regravar um, `npm run film -- light-narrow`.
-   Aprovar trava tokens, tipografia, componentes e voz.
-2. **Fase 4:** página completa do Antigravity World na linguagem da B. **Fase 5:** auditoria.
+   Tokens, tipografia, componentes e voz estão travados: só mudar com pedido.
+2. **Fase 4 (próximo passo):** página completa do Antigravity World na linguagem da B. **Fase 5:** auditoria.
 3. **Vitrine e portfólio:** levar as três direções ao site. Falta decidir com o usuário o formato (seção na página,
    rota própria ou os dois). Pontos técnicos:
    - o `deploy/Dockerfile` não copia `examples/` para o build do site;
@@ -33,7 +33,7 @@ Assumido, não confirmado: público desenvolvedor, pt-BR primeiro e inglês depo
 4. **Pendências antigas:** pausa no `site/api/stats.php` após erro do GitHub; erros de console contarem como falha no
    `audit.cjs`; release `v0.1.0` com o arquivo `.plugin`; apagar este arquivo.
 
-## Estado da fase 3 (B, Contrapeso): pronta, espera o Gate B
+## Estado da fase 3 (B, Contrapeso): aprovada
 Em `examples/antigravity-world/`:
 - `src/system_page.py` gera `design/system.html` e a tabela de contraste do `design/DESIGN.md`. `src/scene_html.py` tem a
   marcação de cena usada pelas duas páginas. `design/system-page.css` é só o layout da prévia.

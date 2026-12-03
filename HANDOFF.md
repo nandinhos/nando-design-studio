@@ -1,67 +1,82 @@
 # HANDOFF (temporário)
 
-Documento vivo para continuar o trabalho na IDE. Apague quando o site estiver no ar.
+Ponto de retomada para uma nova sessão. Apague depois da release `v0.1.0`.
+_Atualizado em 2026-12-02. Repositório público: não escreva aqui dados da VPS._
 
-_Última atualização: 2026-12-02, sessão Claude (web)._
+## Onde estamos
+- **Site no ar:** https://nandodesign.fssdev.com.br, com a VPS em `a33d089`. A `main` está à frente: o que veio depois ainda não foi publicado na VPS.
+- **Foco atual:** mostrar o plugin criando design premium com motion e WebGL, não mexer na página vitrine em si.
+- **Já no GitHub:** a ampliação de motion em `plugin/` e a pasta `examples/`. Confira com `git status`.
 
-## Objetivo
-Página do nando-design-studio em `nandodesign.fssdev.com.br`, feita pelo próprio plugin (pipeline completo),
-mostrando as capacidades do plugin e métricas em tempo real deste repositório.
+## Decisões do usuário
+1. Tema do exemplo: apresentar o hub `antigravity_world` (https://github.com/nandinhos/antigravity_world), com foco nos
+   fluxos e em como o projeto é feito. Motion imersivo com WebGL.
+2. **B, Contrapeso** é a direção escolhida para o design system do Antigravity World.
+3. **As três direções (A Bancada, B Contrapeso, C Elos) entram na vitrine e no portfólio.** Gostou das três.
 
-## Decisões tomadas
-- Repositório = plugin (`plugin/`) + site (`site/`) + deploy (`deploy/`) + marketplace na raiz.
-- Site: **Astro 7** estático + endpoint **PHP** `GET /api/stats` (cache de 5 min, token GitHub opcional).
-  Fallbacks das métricas: endpoint → API do GitHub direto no navegador → snapshot gerado no build.
-- Idioma: **pt-BR** em `/`, **inglês** em `/en/`.
-- Design system aprovado: **Prova** (direção A). Fonte única dos tokens: `site/design/tokens.py` → `python3 site/design/build-tokens.py` → `tokens.css`.
-- Domínio: `nandodesign.fssdev.com.br`. Commits direto na `main` autorizados.
+Assumido, não confirmado: público desenvolvedor, pt-BR primeiro e inglês depois, exemplo em `examples/`.
 
-## Progresso
-- [x] Estrutura do repositório, plugin e marketplace validados
-- [x] Fase 1: briefing (Gate A) → `site/design/BRIEF.md`
-- [x] Fase 2: direções → escolhida **A · Prova** (canvas https://claude.ai/artifact/PrmWtZVW81mJrgjk63cJDq)
-- [x] Fase 3: design system aprovado (Gate B) → artefato https://claude.ai/artifact/SxLR1NvVtEcnQCFR42zBFw + `site/design/`
-- [x] Fase 4: site Astro + endpoint PHP
-- [x] Fase 5: auditoria do plugin → **0 falhas, 0 avisos** (pt e en, desktop/tablet/celular) → `site/design/audit/`
-- [x] Arquivos de deploy: Docker + Caddy em `deploy/`
-- [ ] **Deploy na VPS** (passos abaixo)
-- [ ] Publicar uma release `v0.1.0` com o arquivo `.plugin` (a página já mostra a versão quando existir)
-- [ ] Remover este arquivo
+## Próximos passos, em ordem
+1. **Terminar a fase 3 (design system da B):** criar `design/system.html` e `design/DESIGN.md` em
+   `examples/antigravity-world/`, auditar em claro e escuro e pedir a aprovação (Gate B).
+   Conteúdo obrigatório: `plugin/skills/design-system/SKILL.md`, seção 3.1.
+2. **Fase 4:** página completa do Antigravity World na linguagem da B. **Fase 5:** auditoria.
+3. **Vitrine e portfólio:** levar as três direções ao site. Falta decidir com o usuário o formato (seção na página,
+   rota própria ou os dois). Pontos técnicos:
+   - o `deploy/Dockerfile` não copia `examples/` para o build do site;
+   - os 750 KB de JS só podem carregar sob demanda;
+   - as fontes são locais, e a CSP do `deploy/Caddyfile` só libera `fonts.gstatic.com` em `font-src`:
+     será preciso adicionar `'self'`.
+4. **Pendências antigas:** pausa no `site/api/stats.php` após erro do GitHub; erros de console contarem como falha no
+   `audit.cjs`; release `v0.1.0` com o arquivo `.plugin`; apagar este arquivo.
 
-## Rodar localmente
+## Estado da fase 3 (B, Contrapeso)
+| Arquivo em `examples/antigravity-world/` | Estado |
+|---|---|
+| `design/BRIEF.md`, `design/DIRECTIONS.html`, `design/previews/` | Prontos e testados |
+| `src/tokens.py` → `design/tokens.css` | Pronto; contraste AA verificado nos dois temas |
+| `design/system.css` | Componentes escritos, **nunca renderizados** |
+| `src/balance.js` (balança: H₀ contra candidato, conta o fluxo) | Compila, **nunca vista na tela** |
+| `src/system.js` (tema, abas, modal, toast, cenas) | Compila, espera o `system.html` |
+| `design/system.html`, `design/DESIGN.md` | **Não existem** |
+
+O `system.js` espera encontrar no HTML:
+- cenas em `<section data-scene="mobile">` e `data-scene="balance"`, com a mesma marcação interna de `src/page.py`
+  (`.opening`, `canvas`, `svg.still`, `.copy`, `.panel`, `[data-beat]`, `[data-note]`, `[data-pause]`);
+- `input[name=theme]` (light e dark), `[data-role]` com `.chip` e `[data-value]`, `role=tablist`;
+- `#modal` (`<dialog>`), `[data-open]`, `#toast`, `[data-toast]`, `[data-menu]`, `form[data-demo]`.
+
+Etapas da balança: Propor (candidato fora), Validar (pendurado, equilibra), Compor (ganho líquido, a viga pende),
+Memória (um registro desce no cordão). Ideia ainda não desenhada para os elos dos hooks: placas em corrente vertical.
+
+## O que o plugin ganhou
+- `studio/references/motion.md`: níveis calmo, cinematográfico e imersivo.
+- Campo Motion no briefing, storyboard e cena ao vivo nas direções, clichês de 3D em `anti-patterns.md`.
+- `audit.cjs`: `canvas-contrast` e `canvas-reduced-motion`, só em páginas com `<canvas>`.
+
+## Comandos
 ```bash
-cd site
-npm ci
-npm run dev          # http://localhost:4321 (sem /api/stats: a página cai no fallback da API do GitHub)
-npm run audit        # build + php -S + auditoria do plugin + grava o resultado na página + rebuild
+cd examples/antigravity-world && npm ci && npm run build && npm run check
+python3 -m http.server 4330 --bind 127.0.0.1 -d examples/antigravity-world/design   # abra /DIRECTIONS.html
+cd site && node ../plugin/skills/design-audit/scripts/audit.cjs http://127.0.0.1:4330/DIRECTIONS.html --out /tmp/agw-audit --wait 1500 --use-project-deps
 ```
-O `npm run audit` precisa de PHP 8.1+ e do Chromium do Playwright (`npx playwright install chromium`).
-Rode `npm run audit` antes de cada deploy: o placar exibido na página vem dele.
+- `?t=5&beat=2` congela a cena para capturas; `scripts/shot.cjs` faz isso em lote.
+- Auditoria do `DIRECTIONS.html`: 3 falhas `font-families` e 3 avisos `off-token-colors` são esperados, porque há três
+  identidades na mesma página.
+- `site/` exige Node 22.23.4 ou mais novo; em 2026-12-02 a máquina tinha 22.22.1. `examples/` funciona com ele.
 
-## Deploy na VPS
+## Cuidados
+- O plugin **não está instalado** nesta máquina: as skills foram seguidas lendo os arquivos. Para testar de verdade,
+  instale pelo marketplace local e rode a skill `studio` numa sessão nova.
+- Fluidez em placa de vídeo real não foi medida; o navegador de teste renderiza por software.
+- `--use-project-deps` executa código do projeto: só em projeto confiável.
+- No exemplo: números são retrato de 2026-12-01, sem caminhos locais e sem link do `benchmark-antigravity` (privado).
+- Não escrever no repositório `antigravity_world` sem pedido.
 
-Ainda não testado em container (a sessão não tinha Docker). Primeiro passo na VPS: validar.
-
-1. **DNS:** registro `A` (e `AAAA`, se houver IPv6) de `nandodesign.fssdev.com.br` apontando para o IP da VPS.
-2. **Token (opcional, recomendado):** GitHub → Settings → Developer settings → Fine-grained tokens,
-   acesso "Public repositories (read-only)", sem outras permissões.
-3. **Na VPS:**
-   ```bash
-   git clone https://github.com/nandinhos/nando-design-studio.git && cd nando-design-studio
-   cp deploy/.env.example deploy/.env      # preencha GITHUB_TOKEN
-   docker compose -f deploy/docker-compose.yml config      # valida o compose
-   docker compose -f deploy/docker-compose.yml build
-   docker compose -f deploy/docker-compose.yml run --rm --no-deps -e SITE_ADDRESS=:80 web caddy validate --config /etc/caddy/Caddyfile
-   docker compose -f deploy/docker-compose.yml up -d
-   curl -s https://nandodesign.fssdev.com.br/api/stats | head -c 200
-   ```
-4. **Se a VPS já tem um proxy (Nginx, Traefik, outro Caddy) nas portas 80/443:** no `.env` use
-   `SITE_ADDRESS=:80`, `HTTP_PORT=127.0.0.1:8088`, `HTTPS_PORT=127.0.0.1:8443` e aponte o proxy existente
-   para `http://127.0.0.1:8088` (ele cuida do HTTPS).
-5. **Atualizar depois:** `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
-
-## Pontos de atenção
-- `site/design/components.css` é a cópia de código do `bundle.css` do artefato (sem o `@import` da fonte,
-  que no site vai no `<head>`). Mudou um, mude o outro.
-- CSP no `deploy/Caddyfile` libera só Google Fonts e `api.github.com`. Novo serviço externo = ajustar a CSP.
-- A contagem "o plugin em números" e os papéis de cor são lidos dos arquivos no build: nada é digitado à mão.
+## Site e deploy
+- Site: Astro em `site/`, endpoint `site/api/stats.php`, tokens em `site/design/tokens.py`. Antes de publicar: `npm run audit`.
+- `site/design/components.css` é a cópia de código do `bundle.css` do artefato do design system Prova
+  (https://claude.ai/artifact/SxLR1NvVtEcnQCFR42zBFw): mudou um, mude o outro.
+- Deploy atrás de um Nginx: `deploy/.env` com `SITE_ADDRESS=:80`, `HTTP_PORT=127.0.0.1:8088`, `HTTPS_PORT=127.0.0.1:8443`.
+  Atualizar no servidor: `git pull && docker compose -f deploy/docker-compose.yml up -d --build`.
+- Sem `GITHUB_TOKEN`, a API do GitHub limita a 60 consultas por hora por IP, e as métricas podem ficar desatualizadas.

@@ -8,3 +8,4 @@ deploy/cache/
 site/design/audit/*.png
 .DS_Store
 __pycache__/
+.render/

@@ -1,7 +1,7 @@
 # HANDOFF (temporário)
 
 Ponto de retomada para uma nova sessão. Apague depois da release `v0.1.0`.
-_Atualizado em 2026-12-02. Repositório público: não escreva aqui dados da VPS._
+_Atualizado em 2026-12-03. Repositório público: não escreva aqui dados da VPS._
 
 ## Onde estamos
 - **Site no ar:** https://nandodesign.fssdev.com.br, com a VPS em `a33d089`. A `main` está à frente: o que veio depois ainda não foi publicado na VPS.
@@ -17,9 +17,12 @@ _Atualizado em 2026-12-02. Repositório público: não escreva aqui dados da VPS
 Assumido, não confirmado: público desenvolvedor, pt-BR primeiro e inglês depois, exemplo em `examples/`.
 
 ## Próximos passos, em ordem
-1. **Terminar a fase 3 (design system da B):** criar `design/system.html` e `design/DESIGN.md` em
-   `examples/antigravity-world/`, auditar em claro e escuro e pedir a aprovação (Gate B).
-   Conteúdo obrigatório: `plugin/skills/design-system/SKILL.md`, seção 3.1.
+1. **Gate B:** pedir a aprovação do design system da B (`design/system.html` e `design/DESIGN.md`). Aprovado em parte em 2026-12-02:
+   a balança foi recusada e trocada por fluxograma vivo, partículas e menus com movimento. O fluxograma foi aprovado em 2026-12-03.
+   A abertura com móbile ("pêndulo") foi recusada e virou um filme 3D em vidro. O vidro ao vivo travava (3 fps no teste por software)
+   e virou vídeo pré-renderizado. Falta o OK do filme e da fluidez. Os 4 MP4 (light/dark × wide/narrow) estão em `design/film/`;
+   para regravar um, `npm run film -- light-narrow`.
+   Aprovar trava tokens, tipografia, componentes e voz.
 2. **Fase 4:** página completa do Antigravity World na linguagem da B. **Fase 5:** auditoria.
 3. **Vitrine e portfólio:** levar as três direções ao site. Falta decidir com o usuário o formato (seção na página,
    rota própria ou os dois). Pontos técnicos:
@@ -30,24 +33,22 @@ Assumido, não confirmado: público desenvolvedor, pt-BR primeiro e inglês depo
 4. **Pendências antigas:** pausa no `site/api/stats.php` após erro do GitHub; erros de console contarem como falha no
    `audit.cjs`; release `v0.1.0` com o arquivo `.plugin`; apagar este arquivo.
 
-## Estado da fase 3 (B, Contrapeso)
-| Arquivo em `examples/antigravity-world/` | Estado |
-|---|---|
-| `design/BRIEF.md`, `design/DIRECTIONS.html`, `design/previews/` | Prontos e testados |
-| `src/tokens.py` → `design/tokens.css` | Pronto; contraste AA verificado nos dois temas |
-| `design/system.css` | Componentes escritos, **nunca renderizados** |
-| `src/balance.js` (balança: H₀ contra candidato, conta o fluxo) | Compila, **nunca vista na tela** |
-| `src/system.js` (tema, abas, modal, toast, cenas) | Compila, espera o `system.html` |
-| `design/system.html`, `design/DESIGN.md` | **Não existem** |
+## Estado da fase 3 (B, Contrapeso): pronta, espera o Gate B
+Em `examples/antigravity-world/`:
+- `src/system_page.py` gera `design/system.html` e a tabela de contraste do `design/DESIGN.md`. `src/scene_html.py` tem a
+  marcação de cena usada pelas duas páginas. `design/system-page.css` é só o layout da prévia.
+- `src/tokens.py` guarda os 42 pares de contraste e falha se um ficar abaixo do mínimo.
+- **Fluidez (2026-12-03, navegador por software, 1900×900):** abertura de 3 para 60 fps; 3 de 609 quadros do vídeo descartados.
+- **Auditoria com o vídeo:** axe com 0 violações e 1 falha falsa por tema, em tablet: "Candidato" é uma etapa do fluxograma fora da área visível do mapa.
+  Rode com a CPU livre; com a máquina ocupada surgem falhas falsas de contraste nos menus.
+- Auditoria do `system.html`: audite com o filme congelado (`?theme=dark&t=5&beat=3`). Com ele andando, `canvas-contrast`
+  pode acusar os botões de capítulo, porque lê a cor num capítulo e fotografa no seguinte.
+- `npm run check` cobre as cinco cenas, a troca de tema, abas, menu, aviso e janela.
 
-O `system.js` espera encontrar no HTML:
-- cenas em `<section data-scene="mobile">` e `data-scene="balance"`, com a mesma marcação interna de `src/page.py`
-  (`.opening`, `canvas`, `svg.still`, `.copy`, `.panel`, `[data-beat]`, `[data-note]`, `[data-pause]`);
-- `input[name=theme]` (light e dark), `[data-role]` com `.chip` e `[data-value]`, `role=tablist`;
-- `#modal` (`<dialog>`), `[data-open]`, `#toast`, `[data-toast]`, `[data-menu]`, `form[data-demo]`.
-
-Etapas da balança: Propor (candidato fora), Validar (pendurado, equilibra), Compor (ganho líquido, a viga pende),
-Memória (um registro desce no cordão). Ideia ainda não desenhada para os elos dos hooks: placas em corrente vertical.
+Armadilha: captura congelada (`?t=`) esconde o botão de pausa e deixa o painel menor. No celular, confira também ao vivo.
+Pendente para a vitrine: na B do `DIRECTIONS.html`, em 390 px, o painel ainda corta a base das placas. No `system.css` já foi corrigido.
+Para processos, o usuário quer fluxograma semântico com movimento, não metáfora. Dados em `src/flow-data.js`, motor em `src/flow.js`,
+partículas em `src/field.js`, marcador de menus em `src/glide.js`. Filme: `src/film.js` desenha os quadros, `scripts/record.cjs` grava em `design/film/`, `src/player.js` toca. Os elos dos hooks devem seguir o mesmo padrão.
 
 ## O que o plugin ganhou
 - `studio/references/motion.md`: níveis calmo, cinematográfico e imersivo.
@@ -57,7 +58,7 @@ Memória (um registro desce no cordão). Ideia ainda não desenhada para os elos
 ## Comandos
 ```bash
 cd examples/antigravity-world && npm ci && npm run build && npm run check
-python3 -m http.server 4330 --bind 127.0.0.1 -d examples/antigravity-world/design   # abra /DIRECTIONS.html
+cd examples/antigravity-world && npm run serve   # localhost:4330, /system.html e /DIRECTIONS.html
 cd site && node ../plugin/skills/design-audit/scripts/audit.cjs http://127.0.0.1:4330/DIRECTIONS.html --out /tmp/agw-audit --wait 1500 --use-project-deps
 ```
 - `?t=5&beat=2` congela a cena para capturas; `scripts/shot.cjs` faz isso em lote.

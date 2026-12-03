@@ -52,6 +52,9 @@
   --scene-bounce: #b9cbd6;
   --scene-shadow: #1b3550;
   --scene-wire: #2b3644;
+  --scene-dot-1: #1d3fa6;
+  --scene-dot-2: #4f74e3;
+  --scene-dot-3: #5b8fb8;
   --scene-plate-1: #1d3fa6;
   --scene-plate-2: #ffffff;
   --scene-plate-3: #2b3644;
@@ -60,6 +63,13 @@
   --shadow-raised: 4px 6px 10px rgb(27 53 80 / 0.16);
   --shadow-overlay: 14px 20px 28px rgb(27 53 80 / 0.2);
   --shadow-modal: 32px 44px 60px rgb(27 53 80 / 0.26);
+  --glass-hub: #4f74e3;
+  --glass-core: #7d93ad;
+  --glass-bench: #b4c9da;
+  --glass-enh: #7fb2dc;
+  --glass-rim: #ffffff;
+  --glass-depth: 6;
+  --color-scrim: rgb(16 28 46 / 0.55);
 
   /* Typography */
   --font-display: "Young Serif", Georgia, serif;
@@ -92,9 +102,9 @@
 
   /* Motion: mass. Slow to start, slow to settle. */
   --duration-fast: 140ms; --duration-base: 220ms; --duration-slow: 360ms; --duration-entrance: 700ms;
-  --duration-scene: 900ms; --stagger: 70ms;
+  --duration-scene: 900ms; --duration-move: 520ms; --stagger: 70ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --ease-move: cubic-bezier(0.3, 1.25, 0.4, 1);
 }
 
 /* Dark: the same gallery at night. Plates get lighter, the shadow gets deeper. */
@@ -123,6 +133,9 @@
   --scene-bounce: #24405f;
   --scene-shadow: #000000;
   --scene-wire: #a9b9c8;
+  --scene-dot-1: #9db8f5;
+  --scene-dot-2: #4f74e3;
+  --scene-dot-3: #8fb3d1;
   --scene-plate-1: #4f74e3;
   --scene-plate-2: #eaf1f5;
   --scene-plate-3: #61768f;
@@ -131,6 +144,13 @@
   --shadow-raised: 4px 6px 10px rgb(0 0 0 / 0.35);
   --shadow-overlay: 14px 20px 28px rgb(0 0 0 / 0.45);
   --shadow-modal: 32px 44px 60px rgb(0 0 0 / 0.55);
+  --glass-hub: #5b82f5;
+  --glass-core: #8fa6c2;
+  --glass-bench: #b9cfe2;
+  --glass-enh: #6fb4ea;
+  --glass-rim: #cfe0ff;
+  --glass-depth: 3;
+  --color-scrim: rgb(16 28 46 / 0.7);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -158,6 +178,9 @@
     --scene-bounce: #24405f;
     --scene-shadow: #000000;
     --scene-wire: #a9b9c8;
+    --scene-dot-1: #9db8f5;
+    --scene-dot-2: #4f74e3;
+    --scene-dot-3: #8fb3d1;
     --scene-plate-1: #4f74e3;
     --scene-plate-2: #eaf1f5;
     --scene-plate-3: #61768f;
@@ -166,9 +189,16 @@
     --shadow-raised: 4px 6px 10px rgb(0 0 0 / 0.35);
     --shadow-overlay: 14px 20px 28px rgb(0 0 0 / 0.45);
     --shadow-modal: 32px 44px 60px rgb(0 0 0 / 0.55);
+    --glass-hub: #5b82f5;
+    --glass-core: #8fa6c2;
+    --glass-bench: #b9cfe2;
+    --glass-enh: #6fb4ea;
+    --glass-rim: #cfe0ff;
+    --glass-depth: 3;
+    --color-scrim: rgb(16 28 46 / 0.7);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-entrance: 0ms; --duration-scene: 0ms; --stagger: 0ms; }
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --duration-entrance: 0ms; --duration-scene: 0ms; --duration-move: 0ms; --stagger: 0ms; }
 }

@@ -1,5 +1,6 @@
 # Writes design/DIRECTIONS.html. Contrast ratios are computed here, never typed by hand.
 import html, pathlib
+from scene_html import opening
 def lum(h):
     v=[int(h[i:i+2],16)/255 for i in (1,3,5)]; v=[x/12.92 if x<=.03928 else ((x+.055)/1.055)**2.4 for x in v]; return .2126*v[0]+.7152*v[1]+.0722*v[2]
 def cr(a,b):
@@ -43,24 +44,11 @@ e=html.escape
 def sec(d):
     n=d['id'].upper()
     sw=''.join(f'<li><span class="sw" style="background:{c}"></span><b>{e(r)}</b> {c}</li>' for r,c in d['colors'])
-    bt=''.join(f'<button type="button" data-beat="{e(t)}" aria-pressed="{"true" if i==0 else "false"}">{e(b)}</button>' for i,(b,t) in enumerate(d['beats']))
     ls=''.join(f'<li><b>{e(b)}.</b> {e(t)}</li>' for b,t in d['beats'])
     st=''.join(f'<li>{e(s)}</li>' for s in d['story'])
     return f'''
 <section class="dir dir-{d['id']}" id="{d['id']}" data-scene="{d['scene']}" aria-labelledby="{d['id']}-t">
-  <div class="opening">
-    <svg class="still" viewBox="0 0 600 260" aria-hidden="true">{d['svg']}</svg>
-    <canvas aria-hidden="true"></canvas>
-    <div class="copy">
-      <h2 class="display" data-display id="{d['id']}-t">{e(d['h'])}</h2>
-      <p class="lead">{e(d['lead'])}</p>
-    </div>
-    <div class="panel">
-      <div class="beats" role="group" aria-label="{e(d['group'])}">{bt}</div>
-      <p class="note" data-note aria-live="polite">{e(d['beats'][0][1])}</p>
-      <button type="button" class="pause" data-pause aria-pressed="false" hidden>Pausar movimento</button>
-    </div>
-  </div>
+{opening(d['id'],d['svg'],d['h'],d['lead'],d['group'],d['beats'])}
   <div class="board">
     <header><h3 class="heading">Direção {n}, {e(d['name'])}</h3><p>{e(d['idea'])}</p></header>
     <div><h4>Paleta</h4><ul class="pal">{sw}</ul><p class="small">Texto sobre fundo: {cr(d['fg'],d['bg'])}:1. Botão: {cr(d['on'],d['ac'])}:1.</p></div>

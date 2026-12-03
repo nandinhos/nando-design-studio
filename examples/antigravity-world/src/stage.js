@@ -1,11 +1,12 @@
 // Shared runtime for the three scenes: lifecycle, camera, labels, pause, reduced motion, frozen time, quality.
 import * as THREE from 'three';
+import { field } from './field.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const frozen = new URLSearchParams(location.search).get('t');
 export const damp = (a, b, lambda, dt) => a + (b - a) * (1 - Math.exp(-lambda * dt));
 
-export function mount(section, build) {
+export function mount(section, build, opts = {}) {
   const canvas = section.querySelector('canvas');
   const opening = section.querySelector('.opening');
   const beats = [...section.querySelectorAll('[data-beat]')];
@@ -23,6 +24,12 @@ export function mount(section, build) {
   const world = build({ THREE, renderer, css, tint });
   recolor();
   const { scene, camera, views } = world;
+  // Optional particle field, drawn on its own canvas behind a transparent scene.
+  let dots = null;
+  if (opts.field) {
+    const under = document.createElement('canvas'); under.className = 'field'; under.setAttribute('aria-hidden', 'true'); canvas.before(under); scene.background = null;
+    dots = field(opening, under, [section.querySelector('.copy'), section.querySelector('.panel'), document.querySelector('header nav')]);
+  }
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const eye = new THREE.Vector3(), look = new THREE.Vector3(), v = new THREE.Vector3();
   const state = { beat: 0, time: 0 };
@@ -71,7 +78,7 @@ export function mount(section, build) {
     world.update(dt, state, pointer);
     frameCamera(dt, snap);
   }
-  function draw() { scene.updateMatrixWorld(); renderer.render(scene, camera); place(); }
+  function draw(dt = 0) { dots?.draw(state.time, dt); scene.updateMatrixWorld(); renderer.render(scene, camera); place(); }
   // A composed still frame: run the simulation ahead without drawing, then draw once.
   function settle(seconds) {
     for (let i = 0; i < seconds * 60; i++) step(1 / 60);
@@ -87,17 +94,18 @@ export function mount(section, build) {
       if (ratio > 1) { ratio = Math.max(1, ratio - 0.5); resize(); }
       else if (renderer.shadowMap.enabled) { renderer.shadowMap.autoUpdate = false; }
     }
-    step(dt); draw();
+    step(dt); draw(dt);
     raf = requestAnimationFrame(loop);
   }
   function wake() { if (!raf && visible && !paused && !still && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   function resize() {
-    W = opening.clientWidth; H = opening.clientHeight; narrow = W < 900;
+    W = canvas.clientWidth; H = canvas.clientHeight; narrow = W < 900;
     renderer.setPixelRatio(ratio); renderer.setSize(W, H, false);
     if (camera.isPerspectiveCamera) { camera.aspect = W / H; camera.fov = world.fov * (narrow ? 1.35 : Math.max(1, 1.6 / camera.aspect)); camera.updateProjectionMatrix(); }
-    frameCamera(0, true); draw();
+    dots?.resize(); frameCamera(0, true); draw();
   }
   function setBeat(i) {
+    dots?.gust((state.beat - i) * 700, 0);
     state.beat = i; world.onBeat?.(i, state);
     beats.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
     if (note) note.textContent = beats[i].dataset.beat;
@@ -117,7 +125,7 @@ export function mount(section, build) {
   opening.addEventListener('pointerleave', () => { pointer.tx = pointer.ty = 0; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: 0.05 }).observe(opening);
   document.addEventListener('visibilitychange', wake);
-  const retheme = () => { recolor(); draw(); };
+  const retheme = () => { recolor(); dots?.recolor(); draw(); };
   window.addEventListener('themechange', retheme);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
   reduce.addEventListener('change', () => { still = reduce.matches || frozen !== null; pause.hidden = still; still ? settle(4) : wake(); });

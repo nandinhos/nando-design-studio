@@ -34,7 +34,10 @@ equilibram por contrato, chamadas que passam ou param em cada elo.
 
 ## References
 - Likes: a comparar entre três climas (escuro e luminoso, claro e editorial, cor intensa e gráfica).
-- Avoid: grafo de nós brilhando, partículas, neon, painéis de vidro.
+- Avoid: grafo de nós brilhando, neon.
+- Pedido em 2026-12-03: abertura em filme animado, com o hub no topo e os três repositórios, em 3D com glassmorphism. Sem pêndulo.
+- Pedido em 2026-12-02: processo em fluxograma com caminhos percorridos, transição real entre menus e fundo de partículas
+  inspirado em https://antigravity.google (sem marca nem paleta do Google).
 
 ## Brand assets
 Nenhum além dos diagramas atuais do repositório. Não usar logotipo nem marca do Google.

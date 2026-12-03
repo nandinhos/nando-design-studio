@@ -1,10 +1,10 @@
-import { mount } from './stage.js';
-import { mobile } from './mobile.js';
-import { balance } from './balance.js';
+import { mountPlayer } from './player.js';
+import { mountFlow } from './flow.js';
+import { glide, enter } from './glide.js';
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const scenes = { mobile, balance };
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); mount(e.target, scenes[e.target.dataset.scene]); } }), { rootMargin: '30% 0px' });
+const start = { film: mountPlayer, flow: mountFlow };
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start[e.target.dataset.scene](e.target); } }), { rootMargin: '30% 0px' });
 requestAnimationFrame(() => $$('[data-scene]').forEach((s) => io.observe(s)));
 
 // Theme
@@ -30,9 +30,18 @@ setTheme(dark ? 'dark' : 'light');
 // Tabs with arrow keys
 $$('[role="tablist"]').forEach((list) => {
   const tabs = $$('[role="tab"]', list);
-  const pick = (t, focus) => { tabs.forEach((o) => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+  const pick = (t, focus) => { const was = tabs.findIndex((o) => o.getAttribute('aria-selected') === 'true'); tabs.forEach((o) => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); if (tabs.indexOf(t) !== was) enter(document.getElementById(t.getAttribute('aria-controls')), tabs.indexOf(t) < was ? -1 : 1); if (focus) t.focus(); };
   tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) pick(tabs[(i + d + tabs.length) % tabs.length], true); }); });
 });
+
+// Menus: the marker glides, the changed text enters from its side
+$$('.beats').forEach((b) => {
+  const items = $$('button', b), note = b.parentElement.querySelector('[data-note]'); let at = 0;
+  glide(b, items, (i) => i.getAttribute('aria-pressed') === 'true');
+  new MutationObserver(() => { const now = items.findIndex((i) => i.getAttribute('aria-pressed') === 'true'); enter(note, now < at ? -1 : 1); at = now; }).observe(note, { childList: true });
+});
+$$('.seg').forEach((b) => glide(b, $$('label', b), (l) => l.querySelector('input').checked));
+$$('.tabs').forEach((b) => glide(b, $$('button', b), (t) => t.getAttribute('aria-selected') === 'true'));
 
 // Modal, toast, collapsed navigation
 const modal = document.getElementById('modal');

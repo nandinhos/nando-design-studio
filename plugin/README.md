@@ -44,9 +44,12 @@ middle-dot meta strings, dashes). Mark specimen areas with `data-audit-ignore` a
 with `data-display` to exempt them from the size rule.
 
 ```
-npm i -D playwright axe-core && npx playwright install chromium
+npm i -g playwright axe-core && playwright install chromium
 node skills/design-audit/scripts/audit.cjs http://localhost:8000 --out design/audit
 ```
+
+Dependencies come from next to the script or the global install. `--use-project-deps` also loads them from
+the current folder's `node_modules`, which runs that project's code: use it only on projects you trust.
 
 ## Locale
 

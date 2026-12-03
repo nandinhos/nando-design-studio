@@ -28,11 +28,15 @@ Shared rules: `../studio/references/` relative to this skill's base directory (`
 node <this skill's base directory>/scripts/audit.cjs <url> --out design/audit
 ```
 Options: `--max-sizes 4` for dense data interfaces, `--wait 1500` for slow loads. The script needs
-Playwright (`npm i -D playwright && npx playwright install chromium`); it adds an axe-core WCAG pass
-when `axe-core` is installed, and any axe violation counts as a fail. Run it from the project folder:
-dependencies are looked up there first, then next to the script, then globally. It writes
-screenshots for desktop (top and full), tablet, and mobile, plus `audit.json`, and prints a
-pass/warn/fail summary.
+Playwright (`npm i -g playwright && playwright install chromium`); it adds an axe-core WCAG pass
+when `axe-core` is installed, and any axe violation counts as a fail. Dependencies are
+looked up next to the script, then globally. It writes screenshots for desktop (top and full), tablet,
+and mobile, plus `audit.json`, and prints a pass/warn/fail summary.
+
+`--use-project-deps` also loads Playwright and axe-core from the current folder's `node_modules`, which
+runs that project's code on the user's machine. Never add it on your own: ask the user to confirm that
+they trust the project first. A project script that already passes it (such as `npm run audit`) runs
+project code too, so the same confirmation applies.
 
 If the script cannot run (no Node, no browser), do the same checks by reading the code and say which
 checks were manual.

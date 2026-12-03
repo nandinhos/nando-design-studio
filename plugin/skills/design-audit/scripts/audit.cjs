@@ -4,21 +4,26 @@
  * nando-design-studio system (type discipline, contrast, overflow, states, accessibility, copy tells).
  *
  * Usage:
- *   node audit.cjs <url-or-file> [--out design/audit] [--max-sizes 3] [--wait 800]
+ *   node audit.cjs <url-or-file> [--out design/audit] [--max-sizes 3] [--wait 800] [--use-project-deps]
  *
- * Needs Playwright (npm i -D playwright && npx playwright install chromium).
- * Uses axe-core too when it can be resolved (npm i -D axe-core), for a second accessibility pass.
+ * Needs Playwright (npm i -g playwright && playwright install chromium).
+ * Uses axe-core too when it can be resolved (npm i -g axe-core), for a second accessibility pass.
+ * --use-project-deps also loads them from the current folder's node_modules. That runs the project's
+ * code on this machine: use it only on projects you trust.
  */
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-/* The plugin lives outside the audited project, so look in the project (current folder) first. */
+/* Trusted places only (next to the script, then global) unless the project was explicitly opted in. */
+const useProjectDeps = process.argv.includes('--use-project-deps');
 function load(mod) {
-  try { return require(require.resolve(mod, { paths: [process.cwd()] })); } catch {}
+  if (useProjectDeps) {
+    try { return require(require.resolve(mod, { paths: [process.cwd()] })); } catch {}
+  }
   try { return require(mod); } catch {}
   try {
-    const root = execSync('npm root -g', { encoding: 'utf8' }).trim();
+    const root = execSync('npm root -g', { encoding: 'utf8', cwd: __dirname }).trim();
     return require(path.join(root, mod));
   } catch {}
   return null;
@@ -26,7 +31,7 @@ function load(mod) {
 
 const args = process.argv.slice(2);
 if (!args[0] || args[0] === '--help') {
-  console.log('Usage: node audit.cjs <url-or-file> [--out dir] [--max-sizes 3] [--wait ms]');
+  console.log('Usage: node audit.cjs <url-or-file> [--out dir] [--max-sizes 3] [--wait ms] [--use-project-deps]');
   process.exit(0);
 }
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i > -1 ? args[i + 1] : def; };
@@ -38,7 +43,7 @@ const waitMs = Number(opt('wait', 800));
 
 const pw = load('playwright');
 if (!pw) {
-  console.error('Playwright not found. Run: npm i -D playwright && npx playwright install chromium');
+  console.error('Playwright not found. Run: npm i -g playwright && playwright install chromium\nIf it is installed in this project and you trust the project, add --use-project-deps.');
   process.exit(2);
 }
 const axe = load('axe-core');
@@ -292,5 +297,5 @@ function inspect({ maxSizes, touch }) {
     if (res.consoleErrors.length) console.log(`✗ console: ${res.consoleErrors.length} errors · ${res.consoleErrors[0]}`);
   }
   console.log(`\n${fails} fails, ${warns} warnings. Screenshots and audit.json in ${outDir}`);
-  if (!axe) console.log('Tip: npm i -D axe-core for an additional WCAG pass.');
+  if (!axe) console.log('Tip: npm i -g axe-core (or --use-project-deps in a trusted project) for an additional WCAG pass.');
 })().catch(e => { console.error(e); process.exit(1); });

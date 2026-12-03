@@ -19,7 +19,7 @@ await new Promise((r) => setTimeout(r, 800));
 let failed = false;
 try {
   for (const [name, url] of [['pt', `http://127.0.0.1:${port}/`], ['en', `http://127.0.0.1:${port}/en/`]]) {
-    run(`node "${auditScript}" ${url} --out "${path.join(out, name)}" --wait 1500`);
+    run(`node "${auditScript}" ${url} --out "${path.join(out, name)}" --wait 1500 --use-project-deps`);
   }
 } catch {
   failed = true;

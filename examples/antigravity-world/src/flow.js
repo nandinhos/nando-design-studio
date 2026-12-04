@@ -1,6 +1,6 @@
 // Living flowchart: HTML nodes on an SVG map, a camera that travels between stages, and candidates walking the paths.
 import { field } from './field.js';
-import { nodes, edges, stages, frame, routes } from './flow-data.js';
+import { nodes, edges, stages, frame, routes, flowEn } from './flow-data.js';
 
 const NS = 'http://www.w3.org/2000/svg', SPEED = 230, DWELL = 0.45;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), params = new URLSearchParams(location.search), frozen = params.get('t');
@@ -9,21 +9,24 @@ const svg = (tag, cls, parent) => { const e = document.createElementNS(NS, tag);
 
 export function mountFlow(section) {
   const $ = (s) => section.querySelector(s), opening = $('.opening'), copy = $('.copy'), panel = $('.panel'), note = $('[data-note]'), pause = $('[data-pause]');
+  const en = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const beats = [...section.querySelectorAll('[data-beat]')];
   const view = el('div', 'view', opening), map = el('div', 'map', view); view.setAttribute('aria-hidden', 'true'); opening.insertBefore(view, copy);
-  const lines = svg('svg', 'lines', map), home = el('div', 'home', map), homeName = el('span', 'small', home, frame.t);
+  const lines = svg('svg', 'lines', map), home = el('div', 'home', map), homeName = el('span', 'small', home, en ? flowEn.frame : frame.t);
   const N = {}, E = {};
   for (const [a, , b, , stage, label] of edges) {
     const g = svg('g', 'edge', lines); g.dataset.stage = stage;
-    E[a + b] = { stage, base: svg('path', 'way', g), walked: svg('path', 'walked', g), tag: label ? el('span', 'choice-tag small', map, label) : null };
+    const tagText = label ? (en ? (flowEn.labels[label] || label) : label) : '';
+    E[a + b] = { stage, base: svg('path', 'way', g), walked: svg('path', 'walked', g), tag: tagText ? el('span', 'choice-tag small', map, tagText) : null };
   }
   const tokens = svg('g', 'tokens', lines);
   for (const [k, d] of Object.entries(nodes)) {
-    const e = el('div', `node ${d.kind || ''}`, map); el('b', '', e, d.t); if (d.s) el('span', 'small', e, d.s);
+    const txt = en && flowEn.nodes[k] ? flowEn.nodes[k] : d;
+    const e = el('div', `node ${d.kind || ''}`, map); el('b', '', e, txt.t); if (txt.s) el('span', 'small', e, txt.s);
     N[k] = { e, hit: 0, stage: [0, 1, 2, 3, 4].find((s) => s && inside(d.w, stages[s].w)) };
   }
   N.core.stage = N.enh.stage = 3;
-  const names = stages.slice(1).map((s) => { const e = el('div', 'stage-name', map); el('span', '', e, s.t); return e; });
+  const names = stages.slice(1).map((s, i) => { const e = el('div', 'stage-name', map); el('span', '', e, en ? flowEn.stages[i + 1] : s.t); return e; });
   function inside([x, y], [a, b, c, d]) { return x >= a && x <= c && y >= b && y <= d; }
 
   const dots = field(opening, $('canvas'), [copy, panel]);
@@ -117,7 +120,7 @@ export function mountFlow(section) {
     area = [m, c.bottom - o.top + 28, W - m, p.top - o.top - 24]; view.style.setProperty('--from', area[1] - 24 + 'px'); view.style.setProperty('--to', area[3] + 20 + 'px'); layout(); paint(); dots.resize(); aim(); camera(0, true); draw(0);
   }
   beats.forEach((b, i) => b.addEventListener('click', () => go(i)));
-  pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Retomar movimento' : 'Pausar movimento'; wake(); });
+  pause.addEventListener('click', () => { paused = !paused; pause.setAttribute('aria-pressed', String(paused)); pause.textContent = en ? (paused ? 'Resume motion' : 'Pause motion') : (paused ? 'Retomar movimento' : 'Pausar movimento'); wake(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: 0.05 }).observe(opening);
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('themechange', () => { dots.recolor(); draw(0); });

@@ -38,3 +38,15 @@ export const routes = [
   ['notes', 'hipo', 'cand', 'ab', 'gate', 'rej', 'exp', 'rev', 'hipo'],
   ['tele', 'hipo', 'cand', 'ab', 'gate', 'scope', 'enh', 'exp', 'rev', 'hipo'],
 ];
+export const flowEn = {
+  nodes: {
+    tele: { t: 'Telemetry' }, notes: { t: 'Release notes' }, hipo: { t: 'Hypothesis', s: 'cost & rollback' },
+    base: { t: 'Baseline H₀' }, cand: { t: 'Candidate' }, ab: { t: 'A/B comparison', s: 'tests, micro-evals, E2E' },
+    gate: { t: 'Gain without regression?' }, rej: { t: 'Rejected' }, scope: { t: 'Fits every project?' },
+    core: { t: 'Core', s: 'becomes new H₀' }, enh: { t: 'Enhancements', s: 'stays optional' },
+    exp: { t: 'EXPERIENCE.md', s: 'approved or rejected' }, rev: { t: 'Model review' },
+  },
+  labels: { sim: 'yes', 'não': 'no' },
+  stages: ['', 'Propose', 'Validate', 'Compose', 'Memory'],
+  frame: 'Virtualized HOME',
+};

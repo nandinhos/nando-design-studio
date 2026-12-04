@@ -3,13 +3,15 @@ const CH = [0, 4.6, 10, 16, 22.6], END = 29, SHOW = [3.8, 9.2, 15.4, 22, 26.2]; 
 export function mountPlayer(section) {
   const $ = (s) => section.querySelector(s), video = $('video'), panel = $('.panel'), note = $('[data-note]'), pause = $('[data-pause]'), beats = [...section.querySelectorAll('[data-beat]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 899px)'), params = new URLSearchParams(location.search), frozen = params.get('t');
+  const en = (document.documentElement.lang || '').toLowerCase().startsWith('en'), base = (section.dataset.base || 'film').replace(/\/$/, '');
+  const txtPlay = en ? 'Play film' : 'Reproduzir o filme', txtPause = en ? 'Pause film' : 'Pausar o filme';
   let chapter = -1, stopped = calm.matches || frozen !== null, visible = false, file = '', aim = 0, jumping = false; // jumping: the old time must not relabel the chapter just picked
   const bar = document.createElement('div'); bar.className = 'film-bar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>'; panel.prepend(bar); note.setAttribute('aria-live', 'off');
   const at = (t) => CH.reduce((a, c, i) => (t >= c ? i : a), 0);
   function label(i) { if (i === chapter) return; chapter = i; beats.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i))); if (note.textContent !== beats[i].dataset.beat) note.textContent = beats[i].dataset.beat; }
-  function play() { pause.textContent = stopped ? 'Reproduzir o filme' : 'Pausar o filme'; pause.setAttribute('aria-pressed', String(stopped)); if (visible && !stopped && !document.hidden) video.play().catch((e) => { if (e.name !== 'NotAllowedError') return; stopped = true; pause.textContent = 'Reproduzir o filme'; pause.setAttribute('aria-pressed', 'true'); }); else video.pause(); }
+  function play() { pause.textContent = stopped ? txtPlay : txtPause; pause.setAttribute('aria-pressed', String(stopped)); if (visible && !stopped && !document.hidden) video.play().catch((e) => { if (e.name !== 'NotAllowedError') return; stopped = true; pause.textContent = txtPlay; pause.setAttribute('aria-pressed', 'true'); }); else video.pause(); }
   function load() {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', name = `film/${theme}-${slim.matches ? 'narrow' : 'wide'}`; if (name === file) return;
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', name = `${base}/${theme}-${slim.matches ? 'narrow' : 'wide'}`; if (name === file) return;
     const t = video.readyState ? video.currentTime : aim; file = name; pause.hidden = frozen !== null; video.poster = `${name}.jpg`; video.src = `${name}.mp4`;
     video.addEventListener('loadedmetadata', () => { if (t) video.currentTime = t; play(); }, { once: true });
   }

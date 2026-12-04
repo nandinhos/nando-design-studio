@@ -92,8 +92,9 @@ input::placeholder { color: inherit; opacity: .75; }
   .dir .copy { top: 24px; right: 20px; left: 20px; }
   .dir .beats { margin-left: -8px; }
   .beats button { padding: 0 10px; }
-  .dir-b .display { max-width: 12ch; }
-  .dir-b canvas { clip-path: inset(340px 0 0 0); } /* the cord starts below the text */
+  .dir-b .opening { height: 56rem; min-height: 56rem; max-height: none; }
+  .dir-b .display { max-width: 14ch; }
+  .dir-b canvas { height: 52rem; clip-path: inset(21rem 0 0 0); } /* the cord starts below the text */
   .still { top: 42%; width: 92%; }
 }
 @media (max-width: 640px) { .bar { padding: 0 12px; } .bar h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; } .bar a { padding: 0 8px; } }

@@ -2,7 +2,7 @@
   "name": "antigravity-world-example",
   "private": true,
   "scripts": {
-    "build": "python3 src/tokens.py && python3 src/page.py && python3 src/system_page.py && esbuild src/main.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=design/directions.js && esbuild src/system.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=design/system.js",
+    "build": "python3 src/tokens.py && python3 src/page.py && python3 src/system_page.py && python3 src/site_page.py && esbuild src/main.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=design/directions.js && esbuild src/system.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=design/system.js && esbuild src/site.js --bundle --minify --format=iife --target=es2022 --legal-comments=eof --outfile=design/site.js",
     "check": "node scripts/check.cjs",
     "film": "node scripts/record.cjs",
     "serve": "node scripts/serve.cjs"

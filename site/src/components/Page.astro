@@ -18,6 +18,9 @@ const clientT = { updated: t.numbers.updated, snapshot: t.numbers.snapshot, erro
   contrast: lang === 'en' ? 'contrast' : 'contraste', leading: lang === 'en' ? 'leading' : 'entrelinha', tracking: lang === 'en' ? 'tracking' : 'espaçamento' };
 const auditIds = Object.keys(t.audit.checks);
 const homeHref = lang === 'en' ? '/en/' : '/';
+const examplePageHref = lang === 'en' ? '/exemplos/antigravity-world/en/' : '/exemplos/antigravity-world/';
+const exampleDirectionsHref = '/exemplos/antigravity-world/DIRECTIONS.html';
+const exampleSystemHref = '/exemplos/antigravity-world/system.html';
 ---
 <a class="skip" href="#conteudo">{t.skip}</a>
 
@@ -28,6 +31,7 @@ const homeHref = lang === 'en' ? '/en/' : '/';
       <div class="p-nav__links nav-desktop">
         <a href="#fluxo">{t.nav.flow}</a>
         <a href="#direcoes">{t.nav.directions}</a>
+        <a href="#exemplos">{t.nav.examples}</a>
         <a href="#auditoria">{t.nav.audit}</a>
         <a href="#numeros">{t.nav.numbers}</a>
         <a href="#instalar">{t.nav.install}</a>
@@ -51,6 +55,7 @@ const homeHref = lang === 'en' ? '/en/' : '/';
     <div class="mobile-panel" id="menu-mobile" data-open="false">
       <a href="#fluxo">{t.nav.flow}</a>
       <a href="#direcoes">{t.nav.directions}</a>
+      <a href="#exemplos">{t.nav.examples}</a>
       <a href="#auditoria">{t.nav.audit}</a>
       <a href="#numeros">{t.nav.numbers}</a>
       <a href="#instalar">{t.nav.install}</a>
@@ -157,6 +162,52 @@ const homeHref = lang === 'en' ? '/en/' : '/';
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="exemplos" aria-labelledby="exemplos-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 class="section__title" id="exemplos-title">{t.examples.title}</h2>
+        <p class="section__lead">{t.examples.lead}</p>
+      </div>
+      <article class="p-sheet p-crop example-case">
+        <div class="example-case__head">
+          <div class="example-case__copy">
+            <h3 class="h3">{t.examples.caseTitle}</h3>
+            <p class="muted">{t.examples.caseSummary}</p>
+          </div>
+          <div class="example-case__actions">
+            <a class="p-btn p-btn--primary" href={examplePageHref}>{t.examples.openPage}</a>
+            <a class="p-btn p-btn--secondary" href={exampleDirectionsHref}>{t.examples.openDirections}</a>
+            <a class="p-link link-target" href={exampleSystemHref}>{t.examples.openSystem}</a>
+          </div>
+        </div>
+        <div class="example-plates">
+          {t.examples.directions.map((d) => (
+            <figure class={`example-plate${d.approved ? ' example-plate--approved' : ''}`}>
+              <div class="example-plate__frame">
+                <img
+                  src={d.img}
+                  alt={d.alt}
+                  width="1440"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="example-plate__caption">
+                <div class="example-plate__meta">
+                  <h4 class="h3">{d.name}{d.approved && <span class="sr-only"> ({t.examples.approved})</span>}</h4>
+                  {d.approved && <span class="example-plate__approved" aria-hidden="true">{t.examples.approved}</span>}
+                </div>
+                <p class="small muted">{d.idea}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="small muted example-case__note">{t.examples.onDemandNote}</p>
+      </article>
     </div>
   </section>
 

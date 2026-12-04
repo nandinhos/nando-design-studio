@@ -11,4 +11,5 @@ RUN cd site && npx astro build
 FROM caddy:2-alpine
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /repo/site/dist /srv/site
+COPY examples/antigravity-world/design /srv/site/exemplos/antigravity-world
 COPY site/api /srv/api

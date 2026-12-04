@@ -3,7 +3,7 @@ name: design-audit
 description: >
   Audits a rendered web page or screen against the studio's design rules: renders desktop, tablet,
   and mobile, takes screenshots, runs automated checks (type discipline, contrast, overflow, touch
-  targets, labels, motion, off-token colors, generated-design tells), then does a visual critique and
+  targets, labels, motion, off-token colors, generated-design tells, console errors), then does a visual critique and
   one focused fix pass. This skill should be used when the user asks to "audit this page", "review
   the design", "check the UI", "does this look generic", "revisar o design", "auditar a página",
   "conferir o visual", "/design-audit", or after the design-apply skill finishes.
@@ -29,7 +29,9 @@ node <this skill's base directory>/scripts/audit.cjs <url> --out design/audit
 ```
 Options: `--max-sizes 4` for dense data interfaces, `--wait 1500` for slow loads. The script needs
 Playwright (`npm i -g playwright && playwright install chromium`); it adds an axe-core WCAG pass
-when `axe-core` is installed, and any axe violation counts as a fail. Dependencies are
+when `axe-core` is installed, and any axe violation counts as a fail. Every viewport also records
+`console-errors` (`console.error` messages, uncaught `pageerror` exceptions, and navigation errors),
+which fails if any error occurs. Dependencies are
 looked up next to the script, then globally. It writes screenshots for desktop (top and full), tablet,
 and mobile, plus `audit.json`, and prints a pass/warn/fail summary.
 

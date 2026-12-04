@@ -341,7 +341,12 @@ async function canvasReducedMotion(browser) {
     await page.screenshot({ path: path.join(outDir, `${vp.name}-full.png`), fullPage: true });
 
     const result = await page.evaluate(inspect, { maxSizes, touch: !!vp.touch });
-    result.consoleErrors = consoleErrors.slice(0, 10);
+    result.consoleErrors = consoleErrors.slice(0, 12);
+    result.checks['console-errors'] = {
+      level: consoleErrors.length ? 'fail' : 'pass',
+      message: `${consoleErrors.length} console or page errors`,
+      samples: consoleErrors.slice(0, 12),
+    };
 
     if (axe && vp.name === 'desktop') {
       await page.addScriptTag({ content: axe.source });
@@ -375,7 +380,6 @@ async function canvasReducedMotion(browser) {
       console.log(`${icon[c.level]} ${id}: ${c.message}`);
       if (c.level !== 'pass') c.samples.slice(0, 5).forEach(s => console.log(`    · ${s}`));
     }
-    if (res.consoleErrors.length) console.log(`✗ console: ${res.consoleErrors.length} errors · ${res.consoleErrors[0]}`);
   }
   console.log(`\n${fails} fails, ${warns} warnings. Screenshots and audit.json in ${outDir}`);
   if (!axe) console.log('Tip: npm i -g axe-core (or --use-project-deps in a trusted project) for an additional WCAG pass.');

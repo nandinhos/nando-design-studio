@@ -4,7 +4,8 @@
  *
  * Fetches the GitHub API with a read-only token (env GITHUB_TOKEN, optional) and caches the result
  * for STATS_TTL seconds (default 300) in STATS_CACHE_DIR, so visitors never hit GitHub's rate limit.
- * On a GitHub failure it serves the last cached copy (marked stale) instead of an error.
+ * On a GitHub failure it records a cooldown window (STATS_ERR_TTL, default 60s) and serves the last
+ * cached copy (marked stale) or 503/502 with Retry-After without hammering the GitHub API.
  */
 declare(strict_types=1);
 
@@ -21,8 +22,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
 }
 
 $ttl = max(30, (int) (getenv('STATS_TTL') ?: 300));
+$errTtl = max(10, (int) (getenv('STATS_ERR_TTL') ?: 60));
 $dir = getenv('STATS_CACHE_DIR') ?: sys_get_temp_dir();
 $cacheFile = rtrim($dir, '/') . '/nds-stats.json';
+$errFile = rtrim($dir, '/') . '/nds-stats-err.json';
 
 function cached(string $file): ?array
 {
@@ -99,11 +102,28 @@ function weeks(array $commits, int $now): array
 }
 
 $cache = cached($cacheFile);
-if ($cache && (time() - (int) ($cache['_cachedAt'] ?? 0)) < $ttl) {
+$now = time();
+if ($cache && ($now - (int) ($cache['_cachedAt'] ?? 0)) < $ttl) {
     unset($cache['_cachedAt']);
     header('Cache-Control: public, max-age=60');
     header('X-Cache: HIT');
     echo json_encode($cache, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+$err = cached($errFile);
+if ($err && ($remaining = ((int) ($err['until'] ?? 0)) - $now) > 0) {
+    header('Cache-Control: no-store');
+    header('Retry-After: ' . $remaining);
+    if ($cache) {
+        unset($cache['_cachedAt']);
+        header('X-Cache: STALE');
+        echo json_encode($cache + ['stale' => true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    } else {
+        http_response_code(503);
+        header('X-Cache: BACKOFF');
+        echo json_encode(['error' => 'github_unavailable', 'retryAfter' => $remaining]);
+    }
     exit;
 }
 
@@ -136,19 +156,28 @@ try {
         'fetchedAt' => gmdate('Y-m-d\TH:i:s\Z', $now),
     ];
     @file_put_contents($cacheFile, json_encode($out + ['_cachedAt' => $now], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    if (is_file($errFile)) {
+        @unlink($errFile);
+    }
     header('Cache-Control: public, max-age=60');
     header('X-Cache: MISS');
     echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 } catch (Throwable $e) {
+    $failedAt = time();
     error_log('[nds-stats] ' . $e->getMessage());
+    @file_put_contents(
+        $errFile,
+        json_encode(['failedAt' => $failedAt, 'until' => $failedAt + $errTtl, 'reason' => $e->getMessage()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        LOCK_EX
+    );
+    header('Cache-Control: no-store');
+    header('Retry-After: ' . $errTtl);
     if ($cache) {
         unset($cache['_cachedAt']);
-        header('Cache-Control: no-store');
         header('X-Cache: STALE');
         echo json_encode($cache + ['stale' => true], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     } else {
         http_response_code(502);
-        header('Cache-Control: no-store');
-        echo json_encode(['error' => 'github_unavailable']);
+        echo json_encode(['error' => 'github_unavailable', 'retryAfter' => $errTtl]);
     }
 }

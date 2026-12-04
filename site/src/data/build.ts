@@ -19,7 +19,11 @@ export const plugin = {
   references: safe(() => fs.readdirSync(path.join(repoRoot, 'plugin/skills/studio/references')).filter((f) => f.endsWith('.md')).length, 0),
   checks: safe(() => {
     const src = fs.readFileSync(path.join(repoRoot, 'plugin/skills/design-audit/scripts/audit.cjs'), 'utf8');
-    return new Set([...src.matchAll(/add\('([a-z0-9-]+)'/g)].map((m) => m[1])).size;
+    const ids = new Set([
+      ...[...src.matchAll(/add\('([a-z0-9-]+)'/g)].map((m) => m[1]),
+      ...[...src.matchAll(/checks\['(console-errors)'\]/g)].map((m) => m[1]),
+    ]);
+    return ids.size;
   }, 0),
   gates: 2,
 };

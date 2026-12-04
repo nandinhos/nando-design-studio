@@ -12,7 +12,7 @@ const out = path.join(site, 'design/audit');
 const port = 4322;
 const run = (cmd) => execSync(cmd, { cwd: site, stdio: 'inherit' });
 
-run('npx astro build');
+run('npx astro build && node scripts/sync-examples.mjs');
 const server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', 'dist', 'scripts/router.php'], { cwd: site, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 800));
 
@@ -35,5 +35,5 @@ for (const [vp, res] of Object.entries(report.viewports)) {
 }
 fs.copyFileSync(path.join(out, 'pt/audit.json'), path.join(out, 'audit.json'));
 fs.writeFileSync(path.join(site, 'src/data/audit.json'), JSON.stringify(summary, null, 2) + '\n');
-run('npx astro build');
+run('npx astro build && node scripts/sync-examples.mjs');
 console.log('\nAudit summary written to src/data/audit.json and the site rebuilt.');

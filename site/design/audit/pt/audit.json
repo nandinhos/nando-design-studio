@@ -1,6 +1,6 @@
 {
   "target": "http://127.0.0.1:4322/",
-  "date": "2026-12-03T00:32:35.564Z",
+  "date": "2026-12-03T05:55:54.610Z",
   "viewports": {
     "desktop": {
       "checks": {
@@ -77,6 +77,11 @@
         "off-token-colors": {
           "level": "pass",
           "message": "0 colors not defined as tokens",
+          "samples": []
+        },
+        "console-errors": {
+          "level": "pass",
+          "message": "0 console or page errors",
           "samples": []
         },
         "axe": {
@@ -164,6 +169,11 @@
           "level": "pass",
           "message": "0 colors not defined as tokens",
           "samples": []
+        },
+        "console-errors": {
+          "level": "pass",
+          "message": "0 console or page errors",
+          "samples": []
         }
       },
       "consoleErrors": []
@@ -248,6 +258,11 @@
         "off-token-colors": {
           "level": "pass",
           "message": "0 colors not defined as tokens",
+          "samples": []
+        },
+        "console-errors": {
+          "level": "pass",
+          "message": "0 console or page errors",
           "samples": []
         }
       },
